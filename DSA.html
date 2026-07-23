@@ -147,8 +147,10 @@ async function syncToCloud() {
     }
 
     try {
+        // Using PUT here since it handles both creating and overwriting/updating baskets,
+        // and is better supported by some browsers' CORS policies for client-side API requests.
         const response = await fetch(`https://getpantry.cloud/apiv1/pantry/${pantryId}/basket/${basketName}`, {
-            method: 'POST',
+            method: 'PUT',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({ payload: JSON.stringify(progress) })
         });
@@ -166,21 +168,32 @@ async function loadFromCloud() {
     status.textContent = 'Loading...';
     
     try {
-        const res = await fetch(`https://getpantry.cloud/apiv1/pantry/${pantryId}/basket/${basketName}`);
+        // Query the pantry's info first to see if the basket already exists.
+        // Directly requesting a missing basket returns a 404, which browsers often block
+        // as a CORS error, skipping the 404 status check and going straight to catch.
+        const pantryRes = await fetch(`https://getpantry.cloud/apiv1/pantry/${pantryId}`);
+        if (!pantryRes.ok) throw new Error(`HTTP ${pantryRes.status}`);
         
-        // If basket is missing (404), create it by syncing local data
-        if (res.status === 404) {
+        const pantryData = await pantryRes.json();
+        const hasBasket = pantryData.baskets && pantryData.baskets.some(b => {
+            if (typeof b === 'string') return b === basketName;
+            if (b && typeof b === 'object') return b.name === basketName;
+            return false;
+        });
+        
+        if (!hasBasket) {
             status.textContent = 'Initializing cloud...';
             await syncToCloud();
             return;
         }
         
+        // Basket exists, so it's safe to fetch its data directly
+        const res = await fetch(`https://getpantry.cloud/apiv1/pantry/${pantryId}/basket/${basketName}`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         
         const data = await res.json();
         
         if (data && data.payload) {
-            // New format found
             try {
                 const progress = JSON.parse(data.payload);
                 Object.keys(progress).forEach(key => {
@@ -191,10 +204,9 @@ async function loadFromCloud() {
                 status.textContent = 'Loaded: ' + new Date().toLocaleTimeString();
             } catch (parseError) {
                 console.error('Data corrupted, resetting cloud...');
-                await syncToCloud(); // Overwrite bad data with local data
+                await syncToCloud(); // Recover by uploading local status
             }
         } else {
-            // Basket exists but is empty or has old format -> Sync local to cloud
             status.textContent = 'Merging local to cloud...';
             await syncToCloud();
         }
@@ -413,5 +425,10 @@ function resetProgress() {
 
 window.onload = init;
 </script>
+
+<footer style="text-align: center; padding: 48px 24px; color: #6e6e73; font-size: 14px; border-top: 1px solid #d2d2d7; margin-top: 48px;">
+    <a href="https://github.com/AniruthKarthik" target="_blank" style="color: inherit; text-decoration: none;">@Ani</a>
+</footer>
+
 </body>
 </html>
