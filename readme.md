@@ -14,6 +14,3 @@ Browse responsibly.
 
 ---
 
-** P.S. I’m also learning AI in another repo — because why ruin only one part of my life when I can ruin two. **
-<https://github.com/AniruthKarthik/ai>
-
