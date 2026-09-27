@@ -47,7 +47,7 @@
 
 % Sections formatting
 \titleformat{\section}{
-  \vspace{7pt}\scshape\raggedright\large\bfseries
+  \vspace{2pt}\scshape\raggedright\large\bfseries
 }{}{0em}{}[\color{black}\titlerule \vspace{-4pt}]
 
 \pdfgentounicode=1
@@ -124,17 +124,23 @@
 
   \resumeSubHeadingListEnd
 
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Go, C++, Python, TypeScript, Java, C, SQL} \\
+     \textbf{AI \& ML}{: Reinforcement Learning (PPO), GNNs, LLM Applications, AI Infrastructure, Multi-Agent Systems, PyTorch} \\
+     \textbf{Backend \& Systems}{: REST APIs, WebSockets, Microservices, Concurrency, Event-Driven Architecture, Docker, Linux} \\
+     \textbf{Databases}{: PostgreSQL, SQLite, Redis} \\
+     \textbf{Tools}{: Git, CMake, React, Next.js}
+    }}
+ \end{itemize}
+ \vspace{-9pt}
+
 %-----------PROJECTS-----------
 \section{Selected Projects}
   \resumeSubHeadingListStart
-
-    \resumeProjectHeading
-      {\textbf{Mini Metro AI: GNN + RL \& Simulation Engine} \( | \) \emph{Go, Python, PyTorch, CGO, WebSockets} \( | \) \href{https://github.com/AniruthKarthik/mini-metro}{\underline{github.com/AniruthKarthik/mini-metro}}}{}
-      \resumeItemListStart
-        \resumeItem{Engineered a deterministic Go simulation engine with A* passenger routing, CGO bindings for vectorized Python RL environments, and a WebSocket server for real-time visualization}
-        \resumeItem{Built an RL pipeline (PPO, GAE, recurrent LSTM) with a 2-layer Graph Attention Network and potential-based reward shaping across a 4-stage curriculum over 4 city topologies}
-      \resumeItemListEnd
-      \vspace{-15pt}
+    \vspace{-6pt}
 
     \resumeProjectHeading
       {\textbf{LLM Orchestrator} \( | \) \emph{Go, TypeScript, PostgreSQL, WebSockets, Docker} \( | \) \href{https://github.com/AniruthKarthik/llm-orchestrator}{\underline{github.com/AniruthKarthik/llm-orchestrator}}}{}
@@ -145,7 +151,15 @@
       \vspace{-15pt}
 
     \resumeProjectHeading
-      {\textbf{VFI: Video Frame Interpolation Suite} \( | \) \emph{C++, Python, PyTorch, CUDA} \( | \) \href{https://github.com/AniruthKarthik/vfi}{\underline{github.com/AniruthKarthik/vfi}}}{}
+      {\textbf{Mini Metro AI: GNN + RL \& Simulation Engine} \( | \) \emph{Go, Python, PyTorch, CGO, WebSockets} \( | \) \href{https://github.com/AniruthKarthik/mini-metro}{\underline{github.com/AniruthKarthik/mini-metro}}}{}
+      \resumeItemListStart
+        \resumeItem{Engineered a deterministic Go simulation engine with A* passenger routing, CGO bindings for vectorized Python RL environments, and a WebSocket server for real-time visualization}
+        \resumeItem{Built an RL pipeline (PPO, GAE, recurrent LSTM) with a 2-layer Graph Attention Network and potential-based reward shaping across a 4-stage curriculum over 4 city topologies}
+      \resumeItemListEnd
+      \vspace{-15pt}
+      
+    \resumeProjectHeading
+      {\textbf{VFI: Video Frame Interpolation Suite} \( | \) \emph{C++, Python, PyTorch} \( | \) \href{https://github.com/AniruthKarthik/vfi}{\underline{github.com/AniruthKarthik/vfi}}}{}
       \resumeItemListStart
         \resumeItem{Built a C++ motion estimator with multi-scale block matching, accelerating interpolation 8{\texttimes} via SIMD/multithreading; added a PyTorch RIFE model as a GPU-accelerated alternative}
       \resumeItemListEnd
@@ -167,19 +181,7 @@
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
-
-%-----------TECHNICAL SKILLS-----------
-\section{Technical Skills}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \textbf{Languages}{: Go, C++, Python, TypeScript, Java, C, SQL} \\
-     \textbf{AI \& ML}{: Reinforcement Learning (PPO), GNNs, LLM Applications, AI Infrastructure, Multi-Agent Systems, PyTorch, CUDA} \\
-     \textbf{Backend \& Systems}{: REST APIs, WebSockets, Microservices, Concurrency, Event-Driven Architecture, Docker, Linux} \\
-     \textbf{Databases}{: PostgreSQL, SQLite, Redis} \\
-     \textbf{Tools}{: Git, CMake, React, Next.js}
-    }}
- \end{itemize}
- \vspace{-16pt}
+  \vspace{-16pt}
 
 %-------------------------------------------
 \end{document}
