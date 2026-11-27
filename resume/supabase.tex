@@ -1,0 +1,188 @@
+%-------------------------
+% Resume in LaTeX
+% Author: Aniruth Karthik
+% Updated: June 2026
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\usepackage[T1]{fontenc}
+\usepackage{charter}
+\setlength{\multicolsep}{-3.0pt}
+\setlength{\columnsep}{-1pt}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.4in}
+
+\setlength{\footskip}{4.08003pt}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{2pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-4pt}]
+
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{#1 \vspace{-2pt}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+  \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & \textbf{\small #2} \\
+    \textit{\small#3} & \textit{\small #4} \\
+  \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textbf{\small #2}\\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-9pt}}
+
+%-------------------------------------------
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    {\Huge \scshape Aniruth Karthik} \\ \vspace{6pt}
+    \small
+    \faPhone\ +91 9952546399 \( | \)
+    \href{mailto:aniruthkarthik10@gmail.com}{\faEnvelope\ \underline{aniruthkarthik10@gmail.com}} \( | \)
+    \href{https://linkedin.com/in/aniruthkarthik}{\faLinkedin\ \underline{linkedin.com/in/aniruthkarthik}} \( | \)
+    \href{https://github.com/AniruthKarthik}{\faGithub\ \underline{github.com/AniruthKarthik}}
+    \vspace{-8pt}
+\end{center}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Amrita Vishwa Vidyapeetham}{Coimbatore, Tamil Nadu}
+      {Bachelor of Technology in Computer Science -- CGPA: 8.63}{\textit{Expected July 2028}}
+      \resumeItemListStart
+        \resumeItem{Coursework: Data Structures \& Algorithms, Operating Systems, OOP, Computer Organization \& Architecture, Discrete Mathematics, Linear Algebra}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Software Developer Intern}{Remote}
+      {GIEOM Business Solutions Pvt.\ Ltd}{Apr 2026 -- May 2026}
+      \resumeItemListStart
+        \resumeItem{Built backend pipelines to ingest, transform, validate, and convert workflow data across JSON, XML, XLSX, and CSV, ensuring schema interoperability across business systems}
+        \resumeItem{Integrated speech-to-text and text-to-speech services via backend REST APIs; extended BPMN diagramming tooling to support embedded text and image content}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Research Project Member}{Jan 2025 -- Present}
+      {Amrita Vishwa Vidyapeetham -- Knowledge Engineering \& Semantic Computing TAG}{Coimbatore, Tamil Nadu}
+      \resumeItemListStart
+        \resumeItem{Applying static binary analysis and structural feature extraction to malware samples, contributing to threat-detection research aimed at reducing false-negative rates}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Go, C++, Python, TypeScript, Java, C, SQL} \\
+     \textbf{AI \& ML}{: Reinforcement Learning (PPO), GNNs, LLM Applications, AI Infrastructure, Multi-Agent Systems, PyTorch} \\
+     \textbf{Backend \& Systems}{: REST APIs, WebSockets, Microservices, Concurrency, Event-Driven Architecture, Docker, Linux, CI/CD (GitHub Actions)} \\
+     \textbf{Databases}{: PostgreSQL, SQLite, Redis} \\
+     \textbf{Tools}{: Git, Bash, CMake, React, Next.js}
+    }}
+ \end{itemize}
+ \vspace{-9pt}
+
+%-----------PROJECTS-----------
+\section{Selected Projects}
+  \resumeSubHeadingListStart
+    \vspace{-6pt}
+
+    \resumeProjectHeading
+      {\textbf{LLM Orchestrator} \( | \) \emph{Go, TypeScript, PostgreSQL, WebSockets, Docker} \( | \) \href{https://github.com/AniruthKarthik/llm-orchestrator}{\underline{github.com/AniruthKarthik/llm-orchestrator}}}{}
+      \resumeItemListStart
+        \resumeItem{Architected a Go DAG execution engine using topological sort to parallelize multi-agent AI workflows, with automatic retries and stage-level checkpointing}
+        \resumeItem{Built a layered AI infrastructure system with token-aware context management and pluggable LLM providers (OpenAI, Anthropic, Groq, Gemini) behind a unified API}
+      \resumeItemListEnd
+      \vspace{-15pt}
+
+    \resumeProjectHeading
+      {\textbf{Mini Metro AI: GNN + RL \& Simulation Engine} \( | \) \emph{Go, Python, PyTorch, CGO, WebSockets} \( | \) \href{https://github.com/AniruthKarthik/mini-metro}{\underline{github.com/AniruthKarthik/mini-metro}}}{}
+      \resumeItemListStart
+        \resumeItem{Engineered a deterministic Go simulation engine with A* passenger routing, CGO bindings for vectorized Python RL environments, and a WebSocket server for real-time visualization}
+        \resumeItem{Built an RL pipeline (PPO, GAE, recurrent LSTM) with a 2-layer Graph Attention Network and potential-based reward shaping across a 4-stage curriculum over 4 city topologies}
+      \resumeItemListEnd
+      \vspace{-15pt}
+      
+    \resumeProjectHeading
+      {\textbf{Supabase GitOps} \( | \) \emph{GitHub Actions, PostgreSQL, Docker, Bash} \( | \) \href{https://github.com/AniruthKarthik/supabase-gitops}{\underline{github.com/AniruthKarthik/supabase-gitops}}}{}
+      \resumeItemListStart
+        \resumeItem{Built an open-source template of 12 GitHub Actions workflows for Supabase Postgres: migration lint/deploy with pre-deploy snapshots, shadow-database drift capture into Git, and staging-to-production promotion with approval gate}
+        \resumeItem{Implemented AES-256 encrypted backups with SHA-256 manifests and automated restore drills with 4 negative failure tests; added a PR security audit testing RLS as \texttt{anon}, \texttt{authenticated}, and \texttt{service\_role}}
+      \resumeItemListEnd
+      \vspace{-15pt}
+
+    \resumeProjectHeading
+      {\textbf{qrtunnel} \( | \) \emph{Python, SSH, TCP/IP, Networking} \( | \) \href{https://github.com/AniruthKarthik/qrtunnel}{\underline{github.com/AniruthKarthik/qrtunnel}}}{}
+      \resumeItemListStart
+        \resumeItem{Built a cross-platform file transfer tool with LAN/WAN dual-path routing via a local TCP server and SSH reverse tunnels behind NAT; published to PyPI across 8 releases with CI/CD}
+      \resumeItemListEnd
+      \vspace{-15pt}
+
+    \resumeProjectHeading
+      {\textbf{Open Source Contributions} \( | \) \emph{Go, TypeScript, PostgreSQL} \( | \) \href{https://github.com/AniruthKarthik}{\underline{github.com/AniruthKarthik}}}{}
+      \resumeItemListStart
+        \resumeItem{\href{https://github.com/excalidraw/excalidraw}{\underline{excalidraw/excalidraw}} (70k\texttt{+} stars): implemented a highlighter tool with blend-mode rendering and responsive toolbar slots}
+        \resumeItem{\href{https://github.com/dolthub/doltgresql}{\underline{doltgresql}}: fixed PL/pgSQL substitution bugs to match PostgreSQL wire protocol; \href{https://github.com/hasmcp/hasmcp-ce}{\underline{hasmcp/hasmcp-ce}}: enforced 32-char minimum JWT secret validation}
+        \resumeItem{\href{https://github.com/gomods/athens}{\underline{gomods/athens}}: added DB param to Redis Sentinel SingleFlight config; \href{https://github.com/voss-labs/vask}{\underline{voss-labs/vask}}: centralized TUI error handling and OSC~8 hyperlink support; \href{https://github.com/purpleidea/mgmt}{\underline{purpleidea/mgmt}}: distributed config management fix; and more at \href{https://github.com/AniruthKarthik}{\underline{github.com/AniruthKarthik}}}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+  \vspace{-16pt}
+
+%-------------------------------------------
+\end{document}
