@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "command": "story",
+  "action": "video",
+  "id": "walkthrough",
+  "title": "How QRTunnel moves files",
+  "format": "webm",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "start": 0,
+  "seconds": 59.5,
+  "theme": "light",
+  "preset": "classic",
+  "output": "/home/leomarshall/qrtunnel/docs/architecture/01-system-story.webm",
+  "bytes": 15648976,
+  "sha256": "6415868cab0b4d6aee4ac9118b5b291e9830cba321b6245259a16b942bd014fc"
+}

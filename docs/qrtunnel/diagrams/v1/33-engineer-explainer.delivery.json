@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "9d891d0b-beca-400d-87d0-1dc6c2df9ff9",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "/home/leomarshall/qrtunnel/docs/architecture/33-engineer-explainer.archify.md",
+  "output": "/home/leomarshall/qrtunnel/docs/architecture/33-engineer-explainer.html",
+  "specification": {
+    "sha256": "9e470e7eef4860d2424cbb0fcbd5a3ea5e99598134f72ca992fb970cf2101fe8",
+    "bytes": 4214
+  },
+  "artifact": {
+    "sha256": "aa6dcac04e9dd91923e2215d4f858c18d9622297071c867df1ae07525d8ed059",
+    "bytes": 841453
+  },
+  "explainer": {
+    "preparedSha256": "556a07733036c00da4051f043d46bf5eec061e32de191a921d70681ac2d0a3d8",
+    "dependencies": [
+      {
+        "kind": "repository",
+        "id": "startup",
+        "path": "src/qrtunnel/app.py",
+        "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349",
+        "sha256": "eb331e9cda38f62e8c10d73d9be725359897f404d36b66ac862e32a23beb1f71",
+        "bytes": 20725
+      },
+      {
+        "kind": "repository",
+        "id": "bootstrap",
+        "path": "src/qrtunnel/app.py",
+        "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349",
+        "sha256": "eb331e9cda38f62e8c10d73d9be725359897f404d36b66ac862e32a23beb1f71",
+        "bytes": 20725
+      },
+      {
+        "kind": "repository",
+        "id": "routes",
+        "path": "src/qrtunnel/server.py",
+        "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349",
+        "sha256": "41bd81af53e1a057d3b30ad1904a286814e533fd4c10557e8f9b04692bf088be",
+        "bytes": 57519
+      },
+      {
+        "kind": "repository",
+        "id": "providers",
+        "path": "src/qrtunnel/tunnels.py",
+        "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349",
+        "sha256": "90adfe851b16243e4ea6c05a4043cbedb4d350118967c5eaa29739f5ede877fb",
+        "bytes": 20321
+      },
+      {
+        "kind": "repository",
+        "id": "session",
+        "path": "src/qrtunnel/sync.py",
+        "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349",
+        "sha256": "f6e506345297ac1b90d454a83e6c74f312d23a1a5109f2ea95dcf8e8e4dc46ca",
+        "bytes": 22096
+      },
+      {
+        "kind": "repository",
+        "id": "admission",
+        "path": "src/qrtunnel/server.py",
+        "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349",
+        "sha256": "41bd81af53e1a057d3b30ad1904a286814e533fd4c10557e8f9b04692bf088be",
+        "bytes": 57519
+      },
+      {
+        "kind": "repository",
+        "id": "multipart",
+        "path": "src/qrtunnel/uploads.py",
+        "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349",
+        "sha256": "cd3109da8e916e28f85e487a1af4fbc87402fd25ce2a5dec814819948aee3a32",
+        "bytes": 6751
+      },
+      {
+        "kind": "repository",
+        "id": "history",
+        "path": "src/qrtunnel/history.py",
+        "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349",
+        "sha256": "a40e93e19327e3921bc4e22a42eeded0c328a52ab3696b6b192641de2f8b810b",
+        "bytes": 5166
+      },
+      {
+        "kind": "repository",
+        "id": "rebind",
+        "path": "src/qrtunnel/server.py",
+        "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349",
+        "sha256": "41bd81af53e1a057d3b30ad1904a286814e533fd4c10557e8f9b04692bf088be",
+        "bytes": 57519
+      },
+      {
+        "kind": "repository",
+        "id": "download",
+        "path": "src/qrtunnel/server.py",
+        "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349",
+        "sha256": "41bd81af53e1a057d3b30ad1904a286814e533fd4c10557e8f9b04692bf088be",
+        "bytes": 57519
+      },
+      {
+        "kind": "repository",
+        "id": "zip",
+        "path": "src/qrtunnel/server.py",
+        "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349",
+        "sha256": "41bd81af53e1a057d3b30ad1904a286814e533fd4c10557e8f9b04692bf088be",
+        "bytes": 57519
+      },
+      {
+        "kind": "repository",
+        "id": "auth",
+        "path": "src/qrtunnel/auth.py",
+        "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349",
+        "sha256": "716ecc30e4b9b3dbf48ad3abc1240d142250023a2c93e91d74b97759c0f38c46",
+        "bytes": 2273
+      },
+      {
+        "kind": "repository",
+        "id": "peer",
+        "path": "src/qrtunnel/server.py",
+        "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349",
+        "sha256": "41bd81af53e1a057d3b30ad1904a286814e533fd4c10557e8f9b04692bf088be",
+        "bytes": 57519
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "exchange",
+        "inline": true,
+        "sha256": "835802870e3502cbdf1e1450b01f5c71ee5aac4193fa1ef4153a8829a13e3188",
+        "bytes": 1041
+      }
+    ]
+  }
+}

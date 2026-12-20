@@ -1,0 +1,121 @@
+[
+  {
+    "element": "candidate",
+    "claim": "Private candidate \u2014 PID owner and payload directory",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1130,
+        "end_line": 1150
+      }
+    ]
+  },
+  {
+    "element": "shared",
+    "claim": "Registered share \u2014 Recipient requests lease staged files",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 929,
+        "end_line": 948
+      },
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 277,
+        "end_line": 302
+      }
+    ]
+  },
+  {
+    "element": "retired",
+    "claim": "Retired stage \u2014 Keep while readers hold leases",
+    "sources": [
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 304,
+        "end_line": 338
+      }
+    ]
+  },
+  {
+    "element": "reaped",
+    "claim": "Removed \u2014 Cleanup checks staging containment",
+    "sources": [
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 304,
+        "end_line": 315
+      }
+    ]
+  },
+  {
+    "element": "rejected",
+    "claim": "Unpublished stage \u2014 Removed on handler failure",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1166,
+        "end_line": 1181
+      }
+    ]
+  },
+  {
+    "element": "candidate-shared",
+    "claim": "Publish",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 879,
+        "end_line": 887
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 932,
+        "end_line": 948
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1155,
+        "end_line": 1165
+      }
+    ]
+  },
+  {
+    "element": "shared-retired",
+    "claim": "Replace / close",
+    "sources": [
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 317,
+        "end_line": 338
+      },
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 510,
+        "end_line": 521
+      }
+    ]
+  },
+  {
+    "element": "retired-reaped",
+    "claim": "No leases",
+    "sources": [
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 284,
+        "end_line": 315
+      }
+    ]
+  },
+  {
+    "element": "candidate-rejected",
+    "claim": "Preparation fails",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1166,
+        "end_line": 1181
+      }
+    ]
+  }
+]

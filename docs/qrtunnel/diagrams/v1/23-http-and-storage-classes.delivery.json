@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "f5e9a6f7-6cfa-41a3-8053-d55d7d1fdca8",
+  "status": "current",
+  "command": "deliver",
+  "type": "class",
+  "input": "/home/leomarshall/qrtunnel/docs/architecture/23-http-and-storage-classes.json",
+  "output": "/home/leomarshall/qrtunnel/docs/architecture/23-http-and-storage-classes.html",
+  "specification": {
+    "sha256": "f6943054c5ae1e8e7751c08b42fb00d60c3d9eba0f001fbf4f67b9779873f20a",
+    "bytes": 5319
+  },
+  "artifact": {
+    "sha256": "6a11dda90d9728e2e43ef9d1a31661f81fd61f9eee0f24ae89fb360d9cf6a424",
+    "bytes": 947067
+  }
+}

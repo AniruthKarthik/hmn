@@ -1,0 +1,170 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Staging maintenance and history migration",
+    "output": "docs/architecture/26-maintenance-workflow.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/AniruthKarthik/qrtunnel",
+      "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349"
+    },
+    "subtitle": "Staging maintenance and history migration run independently. An empty history page can return before opening SQLite."
+  },
+  "nodes": [
+    {
+      "id": "startup",
+      "type": "external",
+      "label": "Startup / clean",
+      "sublabel": "Run staging sweep",
+      "sources": [
+        {
+          "path": "src/qrtunnel/app.py",
+          "line": 450,
+          "end_line": 467
+        }
+      ],
+      "lane": "l0",
+      "col": 0
+    },
+    {
+      "id": "inspect",
+      "type": "backend",
+      "label": "Check stage ownership",
+      "sublabel": "Skip live owners and symlinks",
+      "sources": [
+        {
+          "path": "src/qrtunnel/sync.py",
+          "line": 90,
+          "end_line": 109
+        }
+      ],
+      "lane": "l0",
+      "col": 1
+    },
+    {
+      "id": "clean",
+      "type": "backend",
+      "label": "Reclaim or skip",
+      "sublabel": "Count confirmed deletion",
+      "sources": [
+        {
+          "path": "src/qrtunnel/sync.py",
+          "line": 110,
+          "end_line": 126
+        }
+      ],
+      "lane": "l0",
+      "col": 2
+    },
+    {
+      "id": "open",
+      "type": "external",
+      "label": "History access",
+      "sublabel": "Read or write store",
+      "sources": [
+        {
+          "path": "src/qrtunnel/history.py",
+          "line": 77,
+          "end_line": 102
+        }
+      ],
+      "lane": "l1",
+      "col": 0
+    },
+    {
+      "id": "version",
+      "type": "security",
+      "label": "Read version",
+      "sublabel": "SQLite PRAGMA user_version",
+      "sources": [
+        {
+          "path": "src/qrtunnel/history.py",
+          "line": 24,
+          "end_line": 42
+        }
+      ],
+      "lane": "l1",
+      "col": 1
+    },
+    {
+      "id": "migrate",
+      "type": "backend",
+      "label": "Migrate version 0",
+      "sublabel": "Create table and import JSON",
+      "sources": [
+        {
+          "path": "src/qrtunnel/history.py",
+          "line": 38,
+          "end_line": 75
+        }
+      ],
+      "lane": "l1",
+      "col": 2
+    },
+    {
+      "id": "query",
+      "type": "backend",
+      "label": "Execute operation",
+      "sublabel": "Page, clear or record",
+      "sources": [
+        {
+          "path": "src/qrtunnel/history.py",
+          "line": 77,
+          "end_line": 102
+        }
+      ],
+      "lane": "l1",
+      "col": 3
+    }
+  ],
+  "edges": [
+    {
+      "id": "startup-inspect",
+      "from": "startup",
+      "to": "inspect",
+      "label": "Inspect stages"
+    },
+    {
+      "id": "inspect-clean",
+      "from": "inspect",
+      "to": "clean",
+      "label": "Safe to remove"
+    },
+    {
+      "id": "open-version",
+      "from": "open",
+      "to": "version",
+      "label": "Open SQLite"
+    },
+    {
+      "id": "version-migrate",
+      "from": "version",
+      "to": "migrate",
+      "label": "Version missing"
+    },
+    {
+      "id": "version-query",
+      "from": "version",
+      "to": "query",
+      "label": "Already initialized"
+    },
+    {
+      "id": "migrate-query",
+      "from": "migrate",
+      "to": "query",
+      "label": "Commit schema v1"
+    }
+  ],
+  "lanes": [
+    {
+      "id": "l0",
+      "label": "Staging maintenance"
+    },
+    {
+      "id": "l1",
+      "label": "History maintenance"
+    }
+  ]
+}

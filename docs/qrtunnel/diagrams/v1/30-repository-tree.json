@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "Repository and package hierarchy",
+    "output": "docs/architecture/30-repository-tree.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/AniruthKarthik/qrtunnel",
+      "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349"
+    }
+  },
+  "layout": {
+    "direction": "right"
+  },
+  "nodes": [
+    {
+      "id": "repo",
+      "label": "qrtunnel",
+      "sublabel": "Python file transfer project",
+      "sources": [
+        {
+          "path": "pyproject.toml",
+          "line": 1,
+          "end_line": 35
+        }
+      ]
+    },
+    {
+      "id": "ci",
+      "label": ".github/workflows",
+      "sublabel": "Lint, tests and package smoke",
+      "sources": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 11,
+          "end_line": 94
+        }
+      ],
+      "parent": "repo"
+    },
+    {
+      "id": "bench",
+      "label": "benchmarks",
+      "sublabel": "HTTP and ZIP benchmarks",
+      "sources": [
+        {
+          "path": "benchmarks/run_benchmarks.py",
+          "line": 219,
+          "end_line": 329
+        },
+        {
+          "path": "benchmarks/zip_benchmark.py",
+          "line": 42,
+          "end_line": 105
+        }
+      ],
+      "parent": "repo"
+    },
+    {
+      "id": "tests",
+      "label": "tests",
+      "sublabel": "Behavior confirmation",
+      "sources": [
+        {
+          "path": "pyproject.toml",
+          "line": 64,
+          "end_line": 68
+        },
+        {
+          "path": "tests/test_session_context.py",
+          "line": 7,
+          "end_line": 42
+        }
+      ],
+      "parent": "repo"
+    },
+    {
+      "id": "docs",
+      "label": "docs",
+      "sublabel": "Setup guidance and UI asset",
+      "sources": [
+        {
+          "path": "docs"
+        }
+      ],
+      "parent": "repo"
+    },
+    {
+      "id": "src",
+      "label": "src/qrtunnel",
+      "sublabel": "Application Python package",
+      "sources": [
+        {
+          "path": "src/qrtunnel"
+        }
+      ],
+      "parent": "repo"
+    },
+    {
+      "id": "shim",
+      "label": "qrtunnel.py",
+      "sublabel": "Compatibility launcher",
+      "sources": [
+        {
+          "path": "qrtunnel.py",
+          "line": 3,
+          "end_line": 20
+        }
+      ],
+      "parent": "repo"
+    },
+    {
+      "id": "ui",
+      "label": "ui",
+      "sublabel": "Browser page assembly",
+      "sources": [
+        {
+          "path": "src/qrtunnel/ui/__init__.py",
+          "line": 3,
+          "end_line": 17
+        }
+      ],
+      "parent": "src"
+    },
+    {
+      "id": "assets",
+      "label": "ui/assets",
+      "sublabel": "Packaged dashboard assets",
+      "sources": [
+        {
+          "path": "src/qrtunnel/ui/dashboard.py",
+          "line": 28,
+          "end_line": 33
+        }
+      ],
+      "parent": "ui"
+    }
+  ]
+}

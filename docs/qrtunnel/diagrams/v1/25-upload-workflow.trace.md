@@ -1,0 +1,18 @@
+# Multipart validation and publication source trace
+
+Commit `072420c4c399c3ad0e26188a3e33d72baf30e349`
+
+| Element | Claim | Evidence |
+| --- | --- | --- |
+| frame | Validate framing — Content-Length and boundary | [src/qrtunnel/streams.py:12–28](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/streams.py#L12-L28), [src/qrtunnel/uploads.py:88–96](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/uploads.py#L88-L96) |
+| parts | Read and hash parts — Private temporary directory | [src/qrtunnel/uploads.py:32–60](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/uploads.py#L32-L60), [src/qrtunnel/uploads.py:150–168](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/uploads.py#L150-L168) |
+| check | Validate full form — Closing boundary and files | [src/qrtunnel/uploads.py:169–175](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/uploads.py#L169-L175) |
+| publish | Publish batch — Normalize and avoid clobber | [src/qrtunnel/uploads.py:99–135](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/uploads.py#L99-L135) |
+| done | Update progress — Files and best-effort history | [src/qrtunnel/server.py:672–693](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/server.py#L672-L693) |
+| abort | Discard / roll back — Error and temporary cleanup | [src/qrtunnel/uploads.py:136–146](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/uploads.py#L136-L146), [src/qrtunnel/uploads.py:174–177](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/uploads.py#L174-L177), [src/qrtunnel/server.py:630–645](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/server.py#L630-L645) |
+| frame-parts | Valid framing | [src/qrtunnel/server.py:627–628](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/server.py#L627-L628), [src/qrtunnel/server.py:647–667](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/server.py#L647-L667) |
+| parts-check | Read declared bytes | [src/qrtunnel/uploads.py:150–170](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/uploads.py#L150-L170) |
+| check-publish | Complete form | [src/qrtunnel/uploads.py:169–173](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/uploads.py#L169-L173) |
+| publish-done | Commit succeeds | [src/qrtunnel/uploads.py:147–147](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/uploads.py#L147), [src/qrtunnel/server.py:672–693](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/server.py#L672-L693) |
+| check-abort | Invalid form | [src/qrtunnel/uploads.py:169–177](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/uploads.py#L169-L177) |
+| publish-abort | I/O failure | [src/qrtunnel/uploads.py:136–146](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/uploads.py#L136-L146), [src/qrtunnel/server.py:630–645](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/server.py#L630-L645) |

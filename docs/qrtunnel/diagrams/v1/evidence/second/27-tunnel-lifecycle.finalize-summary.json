@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "lifecycle",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/leomarshall/qrtunnel/docs/architecture/27-tunnel-lifecycle.json",
+    "sha256": "96dd53cec61a25edc80eb3f7239413a3371f3f3e5961681a5571cfe304d04841",
+    "bytes": 3977
+  },
+  "artifact": {
+    "path": "/home/leomarshall/qrtunnel/docs/architecture/27-tunnel-lifecycle.html",
+    "sha256": "3770d937686fe6ef56509498cea1dbc6ddca606c1636d8dbbcefbe9fe1f3fdc9",
+    "bytes": 938402
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/second/27-tunnel-lifecycle.finalize.json",
+    "summaryReceipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/second/27-tunnel-lifecycle.finalize-summary.json",
+    "browserCheckReceipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/second/27-tunnel-lifecycle.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349",
+    "count": 12
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-16T15:42:32.737Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4667,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

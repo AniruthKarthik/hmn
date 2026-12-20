@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "class",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/leomarshall/qrtunnel/docs/architecture/23-http-and-storage-classes.json",
+    "sha256": "f6943054c5ae1e8e7751c08b42fb00d60c3d9eba0f001fbf4f67b9779873f20a",
+    "bytes": 5319
+  },
+  "artifact": {
+    "path": "/home/leomarshall/qrtunnel/docs/architecture/23-http-and-storage-classes.html",
+    "sha256": "6a11dda90d9728e2e43ef9d1a31661f81fd61f9eee0f24ae89fb360d9cf6a424",
+    "bytes": 947067
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/repaired/23-http-and-storage-classes.finalize.json",
+    "summaryReceipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/repaired/23-http-and-storage-classes.finalize-summary.json",
+    "browserCheckReceipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/repaired/23-http-and-storage-classes.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349",
+    "count": 11
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-16T15:42:32.737Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4794,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

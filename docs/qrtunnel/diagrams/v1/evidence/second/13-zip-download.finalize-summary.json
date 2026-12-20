@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/leomarshall/qrtunnel/docs/architecture/13-zip-download.json",
+    "sha256": "bc6cde56b8603f03e4c783a76c056393a366d7e436020ee64577d82c38a7db19",
+    "bytes": 3188
+  },
+  "artifact": {
+    "path": "/home/leomarshall/qrtunnel/docs/architecture/13-zip-download.html",
+    "sha256": "0f140a463c7445a59cb78eb70155a581fc6c4960c8f5c519afbeea8bce6195e8",
+    "bytes": 930837
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/second/13-zip-download.finalize.json",
+    "summaryReceipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/second/13-zip-download.finalize-summary.json",
+    "browserCheckReceipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/second/13-zip-download.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349",
+    "count": 8
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-16T15:42:32.737Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 5295,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

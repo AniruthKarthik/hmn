@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Host deployment and boundaries",
+    "output": "diagrams/qrtunnel/deployment.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/AniruthKarthik/qrtunnel",
+      "revision": "b4ccc63512cb6835192e2db95d491b65814571a8"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "package",
+      "label": "Host Python process",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "pyproject.toml",
+          "line": 42,
+          "end_line": 46
+        },
+        {
+          "path": "src/qrtunnel/app.py",
+          "line": 473,
+          "end_line": 486
+        }
+      ]
+    },
+    {
+      "id": "host",
+      "label": "Host dashboard",
+      "type": "frontend",
+      "sources": [
+        {
+          "path": "src/qrtunnel/ui/assets/dashboard.js",
+          "line": 252,
+          "end_line": 278
+        },
+        {
+          "path": "src/qrtunnel/ui/assets/dashboard.js",
+          "line": 534,
+          "end_line": 558
+        },
+        {
+          "path": "src/qrtunnel/ui/assets/dashboard.js",
+          "line": 651,
+          "end_line": 683
+        }
+      ]
+    },
+    {
+      "id": "admin",
+      "label": "Admin listener",
+      "type": "security",
+      "sources": [
+        {
+          "path": "src/qrtunnel/app.py",
+          "line": 83,
+          "end_line": 95
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 517,
+          "end_line": 541
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 575,
+          "end_line": 602
+        }
+      ]
+    },
+    {
+      "id": "recipient",
+      "label": "Recipient listener",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/qrtunnel/app.py",
+          "line": 473,
+          "end_line": 486
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 544,
+          "end_line": 568
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 604,
+          "end_line": 613
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "label": "Recipient browser",
+      "type": "external",
+      "sources": [
+        {
+          "path": "src/qrtunnel/ui/download.py",
+          "line": 13,
+          "end_line": 35
+        },
+        {
+          "path": "src/qrtunnel/ui/upload.py",
+          "line": 386,
+          "end_line": 408
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 331,
+          "end_line": 368
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "label": "Optional public relay",
+      "type": "cloud",
+      "sources": [
+        {
+          "path": "src/qrtunnel/tunnels.py",
+          "line": 408,
+          "end_line": 431
+        },
+        {
+          "path": "src/qrtunnel/tunnels.py",
+          "line": 451,
+          "end_line": 472
+        },
+        {
+          "path": "src/qrtunnel/tunnels.py",
+          "line": 174,
+          "end_line": 205
+        }
+      ]
+    },
+    {
+      "id": "connector",
+      "label": "Host tunnel client",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/qrtunnel/tunnels.py",
+          "line": 408,
+          "end_line": 431
+        },
+        {
+          "path": "src/qrtunnel/tunnels.py",
+          "line": 451,
+          "end_line": 472
+        },
+        {
+          "path": "src/qrtunnel/tunnels.py",
+          "line": 174,
+          "end_line": 205
+        }
+      ]
+    },
+    {
+      "id": "fs",
+      "label": "Host files",
+      "type": "database",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 1142,
+          "end_line": 1154
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 1316,
+          "end_line": 1339
+        },
+        {
+          "path": "src/qrtunnel/uploads.py",
+          "line": 114,
+          "end_line": 147
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "label": "Host settings",
+      "type": "database",
+      "sources": [
+        {
+          "path": "src/qrtunnel/config.py",
+          "line": 5,
+          "end_line": 14
+        },
+        {
+          "path": "src/qrtunnel/settings.py",
+          "line": 50,
+          "end_line": 93
+        },
+        {
+          "path": "src/qrtunnel/tunnels.py",
+          "line": 96,
+          "end_line": 117
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e-1",
+      "from": "package",
+      "to": "admin",
+      "label": "starts listener"
+    },
+    {
+      "id": "e-2",
+      "from": "package",
+      "to": "recipient",
+      "label": "starts listener"
+    },
+    {
+      "id": "e-3",
+      "from": "host",
+      "to": "admin",
+      "label": "loopback HTTP"
+    },
+    {
+      "id": "e-4",
+      "from": "phone",
+      "to": "recipient",
+      "label": "LAN HTTP"
+    },
+    {
+      "id": "e-5",
+      "from": "phone",
+      "to": "edge",
+      "label": "HTTPS if public"
+    },
+    {
+      "id": "e-6",
+      "from": "edge",
+      "to": "connector",
+      "label": "relay traffic"
+    },
+    {
+      "id": "e-7",
+      "from": "connector",
+      "to": "recipient",
+      "label": "local forward"
+    },
+    {
+      "id": "e-8",
+      "from": "recipient",
+      "to": "fs",
+      "label": "read / write"
+    },
+    {
+      "id": "e-9",
+      "from": "connector",
+      "to": "settings",
+      "label": "read Ngrok token"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "Host HTTP listeners",
+      "wraps": [
+        "admin",
+        "recipient"
+      ]
+    }
+  ]
+}

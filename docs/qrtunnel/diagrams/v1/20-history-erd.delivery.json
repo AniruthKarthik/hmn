@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "1599b6a4-eea4-44c1-b604-dbcb79e83659",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "/home/leomarshall/qrtunnel/docs/architecture/20-history-erd.json",
+  "output": "/home/leomarshall/qrtunnel/docs/architecture/20-history-erd.html",
+  "specification": {
+    "sha256": "71fe32af33047d78814a0533916e9422d8d7cee29f6a3722bcfe81f1ba9e71ca",
+    "bytes": 1997
+  },
+  "artifact": {
+    "sha256": "849a7aa2d524de6c9f17fd49b3e6a23b9d1aa90f230356ac4869148642fa01ea",
+    "bytes": 930549
+  }
+}

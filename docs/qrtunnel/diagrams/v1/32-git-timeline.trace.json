@@ -1,0 +1,100 @@
+[
+  {
+    "element": "change-1",
+    "claim": "Validate multipart. Git commit c3e254b4092a6c873956fa5ba844d7cb6e01a7cb on 2026-12-14T17:57:39+05:30",
+    "sources": [
+      {
+        "path": "src/qrtunnel/uploads.py",
+        "line": 150,
+        "end_line": 177
+      }
+    ]
+  },
+  {
+    "element": "change-2",
+    "claim": "Verify download ranges. Git commit 38d43ab3f477d7124480b2e1e86141f6c944c2e1 on 2026-12-14T18:01:00+05:30",
+    "sources": [
+      {
+        "path": "src/qrtunnel/downloads.py",
+        "line": 93,
+        "end_line": 126
+      }
+    ]
+  },
+  {
+    "element": "change-3",
+    "claim": "Stream ZIP manifest. Git commit bf01e5e56a3a8c25530ac8914643a744b4191004 on 2026-12-14T18:04:28+05:30",
+    "sources": [
+      {
+        "path": "src/qrtunnel/zip_stream.py",
+        "line": 128,
+        "end_line": 146
+      }
+    ]
+  },
+  {
+    "element": "change-4",
+    "claim": "Commit listener rebind. Git commit d24c866a2670dc6a5837775b5ef1557580799e2d on 2026-12-14T18:10:44+05:30",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 879,
+        "end_line": 996
+      }
+    ]
+  },
+  {
+    "element": "change-5",
+    "claim": "Isolate session state. Git commit 94468a6584c089b2becace1ea593098351977210 on 2026-12-14T22:18:23+05:30",
+    "sources": [
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 164,
+        "end_line": 229
+      }
+    ]
+  },
+  {
+    "element": "change-6",
+    "claim": "Store bounded history. Git commit 1e8694f5b83dca8b803751ff5c4d6b177d5d2f22 on 2026-12-14T22:25:28+05:30",
+    "sources": [
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 38,
+        "end_line": 59
+      },
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 95,
+        "end_line": 102
+      }
+    ]
+  },
+  {
+    "element": "change-7",
+    "claim": "Package version 3.9.0. Git commit 3d11ffa2b0a8d087087018b2951765a57d8a92bc on 2026-12-14T22:43:44+05:30",
+    "sources": [
+      {
+        "path": "pyproject.toml",
+        "line": 5,
+        "end_line": 10
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "line": 47,
+        "end_line": 94
+      }
+    ]
+  },
+  {
+    "element": "change-8",
+    "claim": "Fix ZIP benchmark reporting. Git commit 43be2dde9b4f437bbfd013e5434135265105333e on 2026-12-16T12:13:26+05:30",
+    "sources": [
+      {
+        "path": "benchmarks/zip_benchmark.py",
+        "line": 91,
+        "end_line": 107
+      }
+    ]
+  }
+]

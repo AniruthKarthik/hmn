@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "diagram_type": "explainer",
+  "meta": {
+    "title": "QRTunnel for a new engineer",
+    "id": "engineer-explainer",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/AniruthKarthik/qrtunnel",
+      "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349"
+    },
+    "output": "33-engineer-explainer.html"
+  },
+  "answer": {
+    "summary": "QRTunnel lets a host send or receive files in a browser. The host controls the session on a loopback listener. A separate recipient listener checks a PIN-derived credential and streams file bytes over LAN HTTP or an optional public relay.[](source:startup)[](source:routes)[](source:providers)",
+    "reasons": [
+      "The active session owns recipient credentials, selected paths, and progress.[](source:session)",
+      "SQLite stores transfer records. The files themselves stay on the host filesystem until sent or received.[](source:history)[](source:multipart)"
+    ],
+    "scope": "QRTunnel 3.9.0"
+  },
+  "panels": [
+    {
+      "id": "walkthrough",
+      "title": "How does a share reach a browser?",
+      "blocks": [
+        {
+          "type": "diagram",
+          "id": "exchange",
+          "diagramType": "sequence",
+          "spec": {
+            "schema_version": 1,
+            "diagram_type": "sequence",
+            "meta": {
+              "title": "Recipient login and transfer",
+              "output": "exchange.html",
+              "quality_profile": "showcase"
+            },
+            "participants": [
+              {
+                "id": "browser",
+                "label": "Recipient",
+                "type": "frontend"
+              },
+              {
+                "id": "handler",
+                "label": "Recipient HTTP",
+                "type": "backend"
+              },
+              {
+                "id": "auth",
+                "label": "PIN gate",
+                "type": "security"
+              }
+            ],
+            "messages": [
+              {
+                "id": "browser-to-handler-1",
+                "from": "browser",
+                "to": "handler",
+                "label": "POST /login",
+                "y": 160,
+                "variant": "emphasis"
+              },
+              {
+                "id": "handler-to-auth-1",
+                "from": "handler",
+                "to": "auth",
+                "label": "Check PIN and peer",
+                "y": 208,
+                "variant": "security"
+              },
+              {
+                "id": "auth-to-handler-1",
+                "from": "auth",
+                "to": "handler",
+                "label": "Status and token",
+                "y": 256,
+                "variant": "return"
+              },
+              {
+                "id": "handler-to-browser-1",
+                "from": "handler",
+                "to": "browser",
+                "label": "303 and cookie",
+                "y": 304,
+                "variant": "return"
+              },
+              {
+                "id": "browser-to-handler-2",
+                "from": "browser",
+                "to": "handler",
+                "label": "Authenticated transfer",
+                "y": 352,
+                "variant": "emphasis"
+              },
+              {
+                "id": "handler-to-browser-2",
+                "from": "handler",
+                "to": "browser",
+                "label": "Bytes or upload receipt",
+                "y": 400,
+                "variant": "return"
+              }
+            ]
+          }
+        },
+        {
+          "type": "prose",
+          "text": "The host starts the listener, chooses send or receive, and shares the URL or QR. A successful PIN submission returns a scoped cookie. The transfer handler checks again before taking a share snapshot.[](source:bootstrap)[](source:routes)[](source:auth)[](source:admission)",
+          "id": "prose-1f9df3a99e97"
+        }
+      ]
+    },
+    {
+      "id": "essentials",
+      "title": "Five things to know",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "The dashboard and recipient use different sockets and credentials. Dashboard writes also require the exact host Origin.[](source:startup)[](source:routes)",
+            "Public modes pick a provider and may fall back to LAN. Direct LAN requests use HTTP.[](source:providers)",
+            "The session owns the active configuration. Replacing or closing a share invalidates recipient tokens.[](source:session)[](source:auth)",
+            "Uploads publish after the complete multipart form validates. Downloads record completion after successful writes and file identity checks.[](source:multipart)[](source:download)",
+            "SQLite holds bounded local history. ZIP records have no SHA-256 digest.[](source:history)[](source:zip)"
+          ],
+          "id": "list-65ba1d9a7f4b"
+        }
+      ]
+    },
+    {
+      "id": "risks",
+      "title": "Where can changes break behavior?",
+      "blocks": [
+        {
+          "type": "comparison",
+          "labelColumn": "Area",
+          "columns": [
+            "Why it matters"
+          ],
+          "rows": [
+            {
+              "label": "Listener changes",
+              "cells": [
+                {
+                  "text": "Rebinding coordinates a candidate listener, optional tunnel, revision check and retirement.[](source:rebind)"
+                }
+              ],
+              "id": "row-8ace3bb946bb"
+            },
+            {
+              "label": "Transfer completion",
+              "cells": [
+                {
+                  "text": "Bytes may already be on the wire when a file changes. Late errors close the response.[](source:download)[](source:zip)"
+                }
+              ],
+              "id": "row-d261b01ebb3e"
+            },
+            {
+              "label": "Public login capacity",
+              "cells": [
+                {
+                  "text": "Login limits use the TCP peer. If a relay presents one shared peer, recipients can share its attempt budget.[](source:peer)[](source:auth)"
+                }
+              ],
+              "id": "row-df53b65d1e66"
+            },
+            {
+              "label": "Upload publication",
+              "cells": [
+                {
+                  "text": "POSIX publication requires hard links. Rollback is best effort when publication fails mid-batch.[](source:multipart)"
+                }
+              ],
+              "id": "row-2b3384bff0b8"
+            }
+          ],
+          "id": "comparison-03218a368a41"
+        },
+        {
+          "type": "prose",
+          "text": "Source revision `072420c4c399c3ad0e26188a3e33d72baf30e349`.",
+          "id": "prose-798941da038f"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "startup",
+      "title": "Listener startup",
+      "path": "src/qrtunnel/app.py",
+      "lines": [
+        83,
+        95
+      ]
+    },
+    {
+      "id": "bootstrap",
+      "title": "Dashboard startup",
+      "path": "src/qrtunnel/app.py",
+      "lines": [
+        473,
+        496
+      ]
+    },
+    {
+      "id": "routes",
+      "title": "Route and listener dispatch",
+      "path": "src/qrtunnel/server.py",
+      "lines": [
+        512,
+        613
+      ]
+    },
+    {
+      "id": "providers",
+      "title": "Provider selection and fallback",
+      "path": "src/qrtunnel/tunnels.py",
+      "lines": [
+        529,
+        589
+      ]
+    },
+    {
+      "id": "session",
+      "title": "Session share and credentials",
+      "path": "src/qrtunnel/sync.py",
+      "lines": [
+        370,
+        437
+      ]
+    },
+    {
+      "id": "admission",
+      "title": "Credential recheck and share lease",
+      "path": "src/qrtunnel/server.py",
+      "lines": [
+        481,
+        510
+      ]
+    },
+    {
+      "id": "multipart",
+      "title": "Multipart validation and publication",
+      "path": "src/qrtunnel/uploads.py",
+      "lines": [
+        114,
+        177
+      ]
+    },
+    {
+      "id": "history",
+      "title": "SQLite schema and migration",
+      "path": "src/qrtunnel/history.py",
+      "lines": [
+        38,
+        75
+      ]
+    },
+    {
+      "id": "rebind",
+      "title": "Listener reconfiguration",
+      "path": "src/qrtunnel/server.py",
+      "lines": [
+        879,
+        996
+      ]
+    },
+    {
+      "id": "download",
+      "title": "Download completion",
+      "path": "src/qrtunnel/server.py",
+      "lines": [
+        1337,
+        1431
+      ]
+    },
+    {
+      "id": "zip",
+      "title": "ZIP response and history",
+      "path": "src/qrtunnel/server.py",
+      "lines": [
+        1233,
+        1278
+      ]
+    },
+    {
+      "id": "auth",
+      "title": "PIN and token limits",
+      "path": "src/qrtunnel/auth.py",
+      "lines": [
+        11,
+        72
+      ]
+    },
+    {
+      "id": "peer",
+      "title": "Socket peer attribution",
+      "path": "src/qrtunnel/server.py",
+      "lines": [
+        393,
+        409
+      ]
+    }
+  ]
+}

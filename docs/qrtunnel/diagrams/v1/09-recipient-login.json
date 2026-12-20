@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Recipient PIN authentication",
+    "output": "docs/architecture/09-recipient-login.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/AniruthKarthik/qrtunnel",
+      "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349"
+    },
+    "subtitle": "The cookie is scoped to the recipient listener. Share replacement and closure reset credentials.",
+    "column_fit": "spread",
+    "viewBox": [
+      950,
+      480
+    ]
+  },
+  "participants": [
+    {
+      "id": "browser",
+      "type": "frontend",
+      "label": "Recipient browser",
+      "sublabel": "Login form",
+      "sources": [
+        {
+          "path": "src/qrtunnel/ui/login.py",
+          "line": 149,
+          "end_line": 164
+        }
+      ]
+    },
+    {
+      "id": "http",
+      "type": "backend",
+      "label": "Recipient handler",
+      "sublabel": "Body framing and cookie",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 318,
+          "end_line": 369
+        }
+      ]
+    },
+    {
+      "id": "auth",
+      "type": "security",
+      "label": "RecipientAuth",
+      "sublabel": "Rate limits and token lifetime",
+      "sources": [
+        {
+          "path": "src/qrtunnel/auth.py",
+          "line": 22,
+          "end_line": 72
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": "message-3",
+      "from": "browser",
+      "to": "http",
+      "label": "POST /login with PIN",
+      "y": 168,
+      "variant": "security"
+    },
+    {
+      "id": "message-4",
+      "from": "http",
+      "to": "auth",
+      "label": "Check PIN and socket peer",
+      "y": 206
+    },
+    {
+      "id": "message-5",
+      "from": "auth",
+      "to": "http",
+      "label": "303 or 403 / 429 / 503",
+      "y": 244,
+      "variant": "return"
+    },
+    {
+      "id": "message-6",
+      "from": "http",
+      "to": "browser",
+      "label": "On success: cookie and redirect",
+      "y": 282,
+      "variant": "return"
+    },
+    {
+      "id": "message-7",
+      "from": "browser",
+      "to": "http",
+      "label": "GET / with cookie",
+      "y": 320,
+      "variant": "security"
+    },
+    {
+      "id": "message-8",
+      "from": "http",
+      "to": "auth",
+      "label": "Check token expiry",
+      "y": 358
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Before submitting the PIN",
+      "items": [
+        "An unauthenticated GET of the recipient root renders the PIN form."
+      ]
+    }
+  ]
+}

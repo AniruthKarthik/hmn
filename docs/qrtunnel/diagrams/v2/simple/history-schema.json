@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Whiteboard — History schema and import",
+    "output": "diagrams/qrtunnel/simple/history-schema.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/AniruthKarthik/qrtunnel",
+      "revision": "b4ccc63512cb6835192e2db95d491b65814571a8"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "legacy",
+      "label": "Legacy history.json",
+      "type": "database",
+      "sources": [
+        {
+          "path": "src/qrtunnel/history.py",
+          "line": 18,
+          "end_line": 22
+        },
+        {
+          "path": "src/qrtunnel/history.py",
+          "line": 38,
+          "end_line": 75
+        }
+      ]
+    },
+    {
+      "id": "migrate",
+      "label": "History migration",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/qrtunnel/history.py",
+          "line": 25,
+          "end_line": 75
+        }
+      ]
+    },
+    {
+      "id": "row",
+      "label": "transfers",
+      "type": "database",
+      "sources": [
+        {
+          "path": "src/qrtunnel/history.py",
+          "line": 44,
+          "end_line": 49
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e-1",
+      "from": "legacy",
+      "to": "migrate",
+      "label": "import once"
+    },
+    {
+      "id": "e-2",
+      "from": "migrate",
+      "to": "row",
+      "label": "SQLite rows"
+    }
+  ]
+}

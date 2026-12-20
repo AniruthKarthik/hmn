@@ -1,0 +1,436 @@
+[
+  {
+    "element": "operator",
+    "claim": "Host operator \u2014 CLI, TUI or browser",
+    "sources": [
+      {
+        "path": "src/qrtunnel/app.py",
+        "line": 436,
+        "end_line": 496
+      },
+      {
+        "path": "src/qrtunnel/app.py",
+        "line": 506,
+        "end_line": 586
+      }
+    ]
+  },
+  {
+    "element": "dashboard",
+    "claim": "Host dashboard \u2014 Loopback control UI",
+    "sources": [
+      {
+        "path": "src/qrtunnel/app.py",
+        "line": 83,
+        "end_line": 95
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 705,
+        "end_line": 754
+      },
+      {
+        "path": "src/qrtunnel/ui/assets/dashboard.js",
+        "line": 251,
+        "end_line": 281
+      }
+    ]
+  },
+  {
+    "element": "session",
+    "claim": "Session controller \u2014 Share lifecycle and events",
+    "sources": [
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 164,
+        "end_line": 229
+      },
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 370,
+        "end_line": 437
+      },
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 554,
+        "end_line": 603
+      }
+    ]
+  },
+  {
+    "element": "relay",
+    "claim": "Public relay \u2014 Optional HTTPS path",
+    "sources": [
+      {
+        "path": "src/qrtunnel/tunnels.py",
+        "line": 408,
+        "end_line": 431
+      },
+      {
+        "path": "src/qrtunnel/tunnels.py",
+        "line": 451,
+        "end_line": 479
+      },
+      {
+        "path": "src/qrtunnel/tunnels.py",
+        "line": 157,
+        "end_line": 206
+      }
+    ]
+  },
+  {
+    "element": "recipient",
+    "claim": "Recipient browser \u2014 PIN, download and upload",
+    "sources": [
+      {
+        "path": "src/qrtunnel/ui/login.py",
+        "line": 153,
+        "end_line": 164
+      },
+      {
+        "path": "src/qrtunnel/ui/download.py",
+        "line": 13,
+        "end_line": 39
+      },
+      {
+        "path": "src/qrtunnel/ui/upload.py",
+        "line": 376,
+        "end_line": 434
+      }
+    ]
+  },
+  {
+    "element": "http",
+    "claim": "Recipient HTTP \u2014 Separate transfer listener",
+    "sources": [
+      {
+        "path": "src/qrtunnel/app.py",
+        "line": 192,
+        "end_line": 211
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 512,
+        "end_line": 613
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 481,
+        "end_line": 510
+      }
+    ]
+  },
+  {
+    "element": "auth",
+    "claim": "Recipient PIN and cookie \u2014 In-memory credential gate",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 318,
+        "end_line": 369
+      },
+      {
+        "path": "src/qrtunnel/auth.py",
+        "line": 22,
+        "end_line": 72
+      }
+    ]
+  },
+  {
+    "element": "transfer",
+    "claim": "File transfer engine \u2014 Range, ZIP and multipart",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 627,
+        "end_line": 694
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1233,
+        "end_line": 1278
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1309,
+        "end_line": 1431
+      }
+    ]
+  },
+  {
+    "element": "files",
+    "claim": "Host filesystem \u2014 Source, staging and output",
+    "sources": [
+      {
+        "path": "src/qrtunnel/uploads.py",
+        "line": 114,
+        "end_line": 177
+      },
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 277,
+        "end_line": 338
+      },
+      {
+        "path": "src/qrtunnel/zip_stream.py",
+        "line": 73,
+        "end_line": 125
+      }
+    ]
+  },
+  {
+    "element": "history",
+    "claim": "Local history \u2014 SQLite transfer metadata",
+    "sources": [
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 17,
+        "end_line": 59
+      },
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 77,
+        "end_line": 102
+      }
+    ]
+  },
+  {
+    "element": "operator-dashboard",
+    "claim": "Open host UI",
+    "sources": [
+      {
+        "path": "src/qrtunnel/app.py",
+        "line": 473,
+        "end_line": 494
+      }
+    ]
+  },
+  {
+    "element": "operator-session",
+    "claim": "CLI / TUI start",
+    "sources": [
+      {
+        "path": "src/qrtunnel/app.py",
+        "line": 192,
+        "end_line": 203
+      },
+      {
+        "path": "src/qrtunnel/app.py",
+        "line": 228,
+        "end_line": 254
+      }
+    ]
+  },
+  {
+    "element": "dashboard-session",
+    "claim": "Publish share",
+    "sources": [
+      {
+        "path": "src/qrtunnel/ui/assets/dashboard.js",
+        "line": 251,
+        "end_line": 281
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1130,
+        "end_line": 1165
+      }
+    ]
+  },
+  {
+    "element": "session-relay",
+    "claim": "Optional provider",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 825,
+        "end_line": 877
+      },
+      {
+        "path": "src/qrtunnel/app.py",
+        "line": 181,
+        "end_line": 211
+      }
+    ]
+  },
+  {
+    "element": "recipient-relay",
+    "claim": "Public HTTPS",
+    "sources": [
+      {
+        "path": "src/qrtunnel/tunnels.py",
+        "line": 187,
+        "end_line": 205
+      },
+      {
+        "path": "src/qrtunnel/tunnels.py",
+        "line": 371,
+        "end_line": 431
+      },
+      {
+        "path": "src/qrtunnel/tunnels.py",
+        "line": 434,
+        "end_line": 461
+      }
+    ]
+  },
+  {
+    "element": "relay-http",
+    "claim": "Forward to origin",
+    "sources": [
+      {
+        "path": "src/qrtunnel/tunnels.py",
+        "line": 187,
+        "end_line": 189
+      },
+      {
+        "path": "src/qrtunnel/tunnels.py",
+        "line": 427,
+        "end_line": 431
+      },
+      {
+        "path": "src/qrtunnel/tunnels.py",
+        "line": 456,
+        "end_line": 462
+      }
+    ]
+  },
+  {
+    "element": "recipient-http",
+    "claim": "LAN HTTP",
+    "sources": [
+      {
+        "path": "src/qrtunnel/tunnels.py",
+        "line": 529,
+        "end_line": 535
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 544,
+        "end_line": 568
+      }
+    ]
+  },
+  {
+    "element": "http-session",
+    "claim": "Snapshot / lease",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 481,
+        "end_line": 510
+      }
+    ]
+  },
+  {
+    "element": "http-auth",
+    "claim": "Check cookie",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 318,
+        "end_line": 344
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 492,
+        "end_line": 498
+      }
+    ]
+  },
+  {
+    "element": "http-transfer",
+    "claim": "Stream bytes",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 553,
+        "end_line": 568
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 604,
+        "end_line": 613
+      }
+    ]
+  },
+  {
+    "element": "transfer-files",
+    "claim": "Read or publish",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 647,
+        "end_line": 667
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1337,
+        "end_line": 1392
+      }
+    ]
+  },
+  {
+    "element": "transfer-history",
+    "claim": "Record outcome",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 672,
+        "end_line": 682
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1272,
+        "end_line": 1278
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1405,
+        "end_line": 1419
+      }
+    ]
+  },
+  {
+    "element": "Boundary",
+    "claim": "IPv4 loopback control",
+    "sources": [
+      {
+        "path": "src/qrtunnel/app.py",
+        "line": 83,
+        "end_line": 95
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 449,
+        "end_line": 464
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 517,
+        "end_line": 541
+      }
+    ]
+  },
+  {
+    "element": "Boundary",
+    "claim": "Host process",
+    "sources": [
+      {
+        "path": "src/qrtunnel/app.py",
+        "line": 83,
+        "end_line": 95
+      },
+      {
+        "path": "src/qrtunnel/app.py",
+        "line": 192,
+        "end_line": 203
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 204,
+        "end_line": 217
+      }
+    ]
+  }
+]

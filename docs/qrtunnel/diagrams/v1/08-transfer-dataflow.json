@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "File and credential data flow",
+    "output": "docs/architecture/08-transfer-dataflow.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/AniruthKarthik/qrtunnel",
+      "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349"
+    },
+    "subtitle": "Credentials enter the recipient origin. The host staging route uses a different loopback credential."
+  },
+  "nodes": [
+    {
+      "id": "peer",
+      "type": "external",
+      "label": "Recipient browser",
+      "sublabel": "PIN, cookie and upload bytes",
+      "sources": [
+        {
+          "path": "src/qrtunnel/ui/login.py",
+          "line": 153,
+          "end_line": 164
+        },
+        {
+          "path": "src/qrtunnel/ui/upload.py",
+          "line": 376,
+          "end_line": 434
+        }
+      ],
+      "stage": 0,
+      "row": 0
+    },
+    {
+      "id": "host",
+      "type": "external",
+      "label": "Host dashboard",
+      "sublabel": "Browser-selected files",
+      "sources": [
+        {
+          "path": "src/qrtunnel/ui/assets/dashboard.js",
+          "line": 251,
+          "end_line": 281
+        }
+      ],
+      "stage": 0,
+      "row": 2
+    },
+    {
+      "id": "gate",
+      "type": "security",
+      "label": "Recipient listener",
+      "sublabel": "Direct HTTP or public origin",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 318,
+          "end_line": 369
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 544,
+          "end_line": 613
+        },
+        {
+          "path": "src/qrtunnel/tunnels.py",
+          "line": 451,
+          "end_line": 475
+        }
+      ],
+      "stage": 1,
+      "row": 0
+    },
+    {
+      "id": "admin",
+      "type": "security",
+      "label": "Loopback staging",
+      "sublabel": "Separate admin origin",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 575,
+          "end_line": 601
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 1130,
+          "end_line": 1154
+        }
+      ],
+      "stage": 1,
+      "row": 2
+    },
+    {
+      "id": "parser",
+      "type": "backend",
+      "label": "Multipart and SHA-256",
+      "sublabel": "Private part files",
+      "sources": [
+        {
+          "path": "src/qrtunnel/uploads.py",
+          "line": 32,
+          "end_line": 60
+        },
+        {
+          "path": "src/qrtunnel/uploads.py",
+          "line": 150,
+          "end_line": 177
+        }
+      ],
+      "stage": 2,
+      "row": 0
+    },
+    {
+      "id": "staged",
+      "type": "database",
+      "label": "Staged share",
+      "sublabel": "Configuration staging tree",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 1142,
+          "end_line": 1163
+        },
+        {
+          "path": "src/qrtunnel/sync.py",
+          "line": 277,
+          "end_line": 313
+        }
+      ],
+      "stage": 2,
+      "row": 2
+    },
+    {
+      "id": "disk",
+      "type": "database",
+      "label": "Receive destination",
+      "sublabel": "Published uploaded files",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 659,
+          "end_line": 680
+        },
+        {
+          "path": "src/qrtunnel/uploads.py",
+          "line": 114,
+          "end_line": 147
+        }
+      ],
+      "stage": 3,
+      "row": 0
+    },
+    {
+      "id": "stream",
+      "type": "backend",
+      "label": "Outbound file writer",
+      "sublabel": "Selected paths or ZIP",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 1309,
+          "end_line": 1392
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 1233,
+          "end_line": 1258
+        }
+      ],
+      "stage": 3,
+      "row": 2
+    },
+    {
+      "id": "history",
+      "type": "database",
+      "label": "History database",
+      "sublabel": "Names, bytes, IP and hash",
+      "sources": [
+        {
+          "path": "src/qrtunnel/history.py",
+          "line": 38,
+          "end_line": 49
+        },
+        {
+          "path": "src/qrtunnel/history.py",
+          "line": 95,
+          "end_line": 102
+        }
+      ],
+      "stage": 4,
+      "row": 0
+    },
+    {
+      "id": "consumer",
+      "type": "external",
+      "label": "Recipient downloads",
+      "sublabel": "HTTP file or ZIP bytes",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 1237,
+          "end_line": 1258
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 1354,
+          "end_line": 1390
+        }
+      ],
+      "stage": 4,
+      "row": 2
+    }
+  ],
+  "flows": [
+    {
+      "id": "peer-gate",
+      "from": "peer",
+      "to": "gate",
+      "label": "PIN / cookie",
+      "variant": "security"
+    },
+    {
+      "id": "gate-parser",
+      "from": "gate",
+      "to": "parser",
+      "label": "Body bytes",
+      "variant": "emphasis"
+    },
+    {
+      "id": "parser-disk",
+      "from": "parser",
+      "to": "disk",
+      "label": "Accepted files",
+      "variant": "emphasis"
+    },
+    {
+      "id": "host-admin",
+      "from": "host",
+      "to": "admin",
+      "label": "Selected files",
+      "variant": "security"
+    },
+    {
+      "id": "admin-staged",
+      "from": "admin",
+      "to": "staged",
+      "label": "Staged bytes"
+    },
+    {
+      "id": "staged-stream",
+      "from": "staged",
+      "to": "stream",
+      "label": "Shared input"
+    },
+    {
+      "id": "stream-consumer",
+      "from": "stream",
+      "to": "consumer",
+      "label": "File / ZIP bytes",
+      "variant": "emphasis"
+    },
+    {
+      "id": "disk-history",
+      "from": "disk",
+      "to": "history",
+      "label": "Upload metadata"
+    },
+    {
+      "id": "stream-history",
+      "from": "stream",
+      "to": "history",
+      "label": "Send metadata"
+    }
+  ],
+  "stages": [
+    {
+      "label": "Input"
+    },
+    {
+      "label": "HTTP boundary"
+    },
+    {
+      "label": "Parse or stage"
+    },
+    {
+      "label": "File I/O"
+    },
+    {
+      "label": "Outputs"
+    }
+  ]
+}

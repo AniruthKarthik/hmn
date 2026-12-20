@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/leomarshall/qrtunnel/docs/architecture/26-maintenance-workflow.json",
+    "sha256": "e6a9461605db67532379a18754e244a7d1669ade90d3eb37b9d09d9f4b3f2d31",
+    "bytes": 3657
+  },
+  "artifact": {
+    "path": "/home/leomarshall/qrtunnel/docs/architecture/26-maintenance-workflow.html",
+    "sha256": "27680ff071ada2a17efe9313f7167ecf93d72f85a5ca21b98c2acc3701d3ba4c",
+    "bytes": 937981
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/repaired/26-maintenance-workflow.finalize.json",
+    "summaryReceipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/repaired/26-maintenance-workflow.finalize-summary.json",
+    "browserCheckReceipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/repaired/26-maintenance-workflow.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349",
+    "count": 7
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-16T15:42:32.737Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4945,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

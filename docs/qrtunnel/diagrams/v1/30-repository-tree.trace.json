@@ -1,0 +1,201 @@
+[
+  {
+    "element": "repo",
+    "claim": "qrtunnel \u2014 Python file transfer project",
+    "sources": [
+      {
+        "path": "pyproject.toml",
+        "line": 1,
+        "end_line": 35
+      }
+    ]
+  },
+  {
+    "element": "repo-ci",
+    "claim": "Contains .github/workflows",
+    "sources": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "line": 11,
+        "end_line": 94
+      }
+    ]
+  },
+  {
+    "element": "ci",
+    "claim": ".github/workflows \u2014 Lint, tests and package smoke",
+    "sources": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "line": 11,
+        "end_line": 94
+      }
+    ]
+  },
+  {
+    "element": "repo-bench",
+    "claim": "Contains benchmarks",
+    "sources": [
+      {
+        "path": "benchmarks/run_benchmarks.py",
+        "line": 219,
+        "end_line": 329
+      },
+      {
+        "path": "benchmarks/zip_benchmark.py",
+        "line": 42,
+        "end_line": 105
+      }
+    ]
+  },
+  {
+    "element": "bench",
+    "claim": "benchmarks \u2014 HTTP and ZIP benchmarks",
+    "sources": [
+      {
+        "path": "benchmarks/run_benchmarks.py",
+        "line": 219,
+        "end_line": 329
+      },
+      {
+        "path": "benchmarks/zip_benchmark.py",
+        "line": 42,
+        "end_line": 105
+      }
+    ]
+  },
+  {
+    "element": "repo-tests",
+    "claim": "Contains tests",
+    "sources": [
+      {
+        "path": "pyproject.toml",
+        "line": 64,
+        "end_line": 68
+      },
+      {
+        "path": "tests/test_session_context.py",
+        "line": 7,
+        "end_line": 42
+      }
+    ]
+  },
+  {
+    "element": "tests",
+    "claim": "tests \u2014 Behavior confirmation",
+    "sources": [
+      {
+        "path": "pyproject.toml",
+        "line": 64,
+        "end_line": 68
+      },
+      {
+        "path": "tests/test_session_context.py",
+        "line": 7,
+        "end_line": 42
+      }
+    ]
+  },
+  {
+    "element": "repo-docs",
+    "claim": "Contains docs",
+    "sources": [
+      {
+        "path": "docs"
+      }
+    ]
+  },
+  {
+    "element": "docs",
+    "claim": "docs \u2014 Setup guidance and UI asset",
+    "sources": [
+      {
+        "path": "docs"
+      }
+    ]
+  },
+  {
+    "element": "repo-src",
+    "claim": "Contains src/qrtunnel",
+    "sources": [
+      {
+        "path": "src/qrtunnel"
+      }
+    ]
+  },
+  {
+    "element": "src",
+    "claim": "src/qrtunnel \u2014 Application Python package",
+    "sources": [
+      {
+        "path": "src/qrtunnel"
+      }
+    ]
+  },
+  {
+    "element": "repo-shim",
+    "claim": "Contains qrtunnel.py",
+    "sources": [
+      {
+        "path": "qrtunnel.py",
+        "line": 3,
+        "end_line": 20
+      }
+    ]
+  },
+  {
+    "element": "shim",
+    "claim": "qrtunnel.py \u2014 Compatibility launcher",
+    "sources": [
+      {
+        "path": "qrtunnel.py",
+        "line": 3,
+        "end_line": 20
+      }
+    ]
+  },
+  {
+    "element": "src-ui",
+    "claim": "Contains ui",
+    "sources": [
+      {
+        "path": "src/qrtunnel/ui/__init__.py",
+        "line": 3,
+        "end_line": 17
+      }
+    ]
+  },
+  {
+    "element": "ui",
+    "claim": "ui \u2014 Browser page assembly",
+    "sources": [
+      {
+        "path": "src/qrtunnel/ui/__init__.py",
+        "line": 3,
+        "end_line": 17
+      }
+    ]
+  },
+  {
+    "element": "ui-assets",
+    "claim": "Contains ui/assets",
+    "sources": [
+      {
+        "path": "src/qrtunnel/ui/dashboard.py",
+        "line": 28,
+        "end_line": 33
+      }
+    ]
+  },
+  {
+    "element": "assets",
+    "claim": "ui/assets \u2014 Packaged dashboard assets",
+    "sources": [
+      {
+        "path": "src/qrtunnel/ui/dashboard.py",
+        "line": 28,
+        "end_line": 33
+      }
+    ]
+  }
+]

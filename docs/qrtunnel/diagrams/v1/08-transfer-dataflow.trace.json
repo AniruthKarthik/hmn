@@ -1,0 +1,306 @@
+[
+  {
+    "element": "peer",
+    "claim": "Recipient browser \u2014 PIN, cookie and upload bytes",
+    "sources": [
+      {
+        "path": "src/qrtunnel/ui/login.py",
+        "line": 153,
+        "end_line": 164
+      },
+      {
+        "path": "src/qrtunnel/ui/upload.py",
+        "line": 376,
+        "end_line": 434
+      }
+    ]
+  },
+  {
+    "element": "host",
+    "claim": "Host dashboard \u2014 Browser-selected files",
+    "sources": [
+      {
+        "path": "src/qrtunnel/ui/assets/dashboard.js",
+        "line": 251,
+        "end_line": 281
+      }
+    ]
+  },
+  {
+    "element": "gate",
+    "claim": "Recipient listener \u2014 Direct HTTP or public origin",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 318,
+        "end_line": 369
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 544,
+        "end_line": 613
+      },
+      {
+        "path": "src/qrtunnel/tunnels.py",
+        "line": 451,
+        "end_line": 475
+      }
+    ]
+  },
+  {
+    "element": "admin",
+    "claim": "Loopback staging \u2014 Separate admin origin",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 575,
+        "end_line": 601
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1130,
+        "end_line": 1154
+      }
+    ]
+  },
+  {
+    "element": "parser",
+    "claim": "Multipart and SHA-256 \u2014 Private part files",
+    "sources": [
+      {
+        "path": "src/qrtunnel/uploads.py",
+        "line": 32,
+        "end_line": 60
+      },
+      {
+        "path": "src/qrtunnel/uploads.py",
+        "line": 150,
+        "end_line": 177
+      }
+    ]
+  },
+  {
+    "element": "staged",
+    "claim": "Staged share \u2014 Configuration staging tree",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1142,
+        "end_line": 1163
+      },
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 277,
+        "end_line": 313
+      }
+    ]
+  },
+  {
+    "element": "disk",
+    "claim": "Receive destination \u2014 Published uploaded files",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 659,
+        "end_line": 680
+      },
+      {
+        "path": "src/qrtunnel/uploads.py",
+        "line": 114,
+        "end_line": 147
+      }
+    ]
+  },
+  {
+    "element": "stream",
+    "claim": "Outbound file writer \u2014 Selected paths or ZIP",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1309,
+        "end_line": 1392
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1233,
+        "end_line": 1258
+      }
+    ]
+  },
+  {
+    "element": "history",
+    "claim": "History database \u2014 Names, bytes, IP and hash",
+    "sources": [
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 38,
+        "end_line": 49
+      },
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 95,
+        "end_line": 102
+      }
+    ]
+  },
+  {
+    "element": "consumer",
+    "claim": "Recipient downloads \u2014 HTTP file or ZIP bytes",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1237,
+        "end_line": 1258
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1354,
+        "end_line": 1390
+      }
+    ]
+  },
+  {
+    "element": "peer-gate",
+    "claim": "PIN / cookie",
+    "sources": [
+      {
+        "path": "src/qrtunnel/ui/login.py",
+        "line": 157,
+        "end_line": 164
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 318,
+        "end_line": 369
+      }
+    ]
+  },
+  {
+    "element": "gate-parser",
+    "claim": "Body bytes",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 604,
+        "end_line": 613
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 647,
+        "end_line": 667
+      }
+    ]
+  },
+  {
+    "element": "parser-disk",
+    "claim": "Accepted files",
+    "sources": [
+      {
+        "path": "src/qrtunnel/uploads.py",
+        "line": 114,
+        "end_line": 147
+      },
+      {
+        "path": "src/qrtunnel/uploads.py",
+        "line": 150,
+        "end_line": 177
+      }
+    ]
+  },
+  {
+    "element": "host-admin",
+    "claim": "Selected files",
+    "sources": [
+      {
+        "path": "src/qrtunnel/ui/assets/dashboard.js",
+        "line": 251,
+        "end_line": 281
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 580,
+        "end_line": 601
+      }
+    ]
+  },
+  {
+    "element": "admin-staged",
+    "claim": "Staged bytes",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1142,
+        "end_line": 1154
+      }
+    ]
+  },
+  {
+    "element": "staged-stream",
+    "claim": "Shared input",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1155,
+        "end_line": 1163
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 505,
+        "end_line": 510
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1316,
+        "end_line": 1338
+      }
+    ]
+  },
+  {
+    "element": "stream-consumer",
+    "claim": "File / ZIP bytes",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1255,
+        "end_line": 1258
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1354,
+        "end_line": 1390
+      }
+    ]
+  },
+  {
+    "element": "disk-history",
+    "claim": "Upload metadata",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 672,
+        "end_line": 682
+      },
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 95,
+        "end_line": 102
+      }
+    ]
+  },
+  {
+    "element": "stream-history",
+    "claim": "Send metadata",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1272,
+        "end_line": 1278
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1405,
+        "end_line": 1419
+      }
+    ]
+  }
+]

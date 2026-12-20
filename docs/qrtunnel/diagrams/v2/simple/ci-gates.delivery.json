@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "d41d7dbe-7f2e-4176-9f15-c133c41d5ae6",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/leomarshall/qrtunnel/diagrams/qrtunnel/simple/ci-gates.json",
+  "output": "/home/leomarshall/qrtunnel/diagrams/qrtunnel/simple/ci-gates.html",
+  "specification": {
+    "sha256": "c6a74912299afa715427142fb7f1241bb7ac69769577cb3fb20a2b2d6f1a840b",
+    "bytes": 2193
+  },
+  "artifact": {
+    "sha256": "e62e7e035515a60f583348213a659dd4a8cf4abc3fb9bd2ab65edbee6bdb9fd7",
+    "bytes": 938564
+  }
+}

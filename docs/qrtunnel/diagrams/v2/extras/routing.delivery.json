@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "8cfa5ca3-e0d5-4c90-847f-db60b7f35166",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/leomarshall/qrtunnel/diagrams/qrtunnel/extras/routing.json",
+  "output": "/home/leomarshall/qrtunnel/diagrams/qrtunnel/extras/routing.html",
+  "specification": {
+    "sha256": "f8301883e3b8551d61e68b35474270ee5f3a0d579d3413e23e96c63e56586aad",
+    "bytes": 3904
+  },
+  "artifact": {
+    "sha256": "a9e6dc8f43e9801f835f5fb8868ab00e6cff264dc19a33a1177591f035bbfee6",
+    "bytes": 945222
+  }
+}

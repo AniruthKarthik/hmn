@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "a88ef774-058c-4efc-9411-e2ac452306d7",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "/home/leomarshall/qrtunnel/docs/architecture/27-tunnel-lifecycle.json",
+  "output": "/home/leomarshall/qrtunnel/docs/architecture/27-tunnel-lifecycle.html",
+  "specification": {
+    "sha256": "96dd53cec61a25edc80eb3f7239413a3371f3f3e5961681a5571cfe304d04841",
+    "bytes": 3977
+  },
+  "artifact": {
+    "sha256": "3770d937686fe6ef56509498cea1dbc6ddca606c1636d8dbbcefbe9fe1f3fdc9",
+    "bytes": 938402
+  }
+}

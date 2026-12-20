@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Recipient download and resume",
+    "output": "docs/architecture/10-recipient-download.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/AniruthKarthik/qrtunnel",
+      "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349"
+    },
+    "subtitle": "If-Range mismatch selects a full response. ZIP follows a separate manifest path.",
+    "column_fit": "spread",
+    "viewBox": [
+      830,
+      521
+    ]
+  },
+  "participants": [
+    {
+      "id": "browser",
+      "type": "frontend",
+      "label": "Recipient browser",
+      "sublabel": "Indexed link or Range",
+      "sources": [
+        {
+          "path": "src/qrtunnel/ui/download.py",
+          "line": 13,
+          "end_line": 39
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 1342,
+          "end_line": 1365
+        }
+      ]
+    },
+    {
+      "id": "http",
+      "type": "backend",
+      "label": "Recipient handler",
+      "sublabel": "Auth, snapshot and file lookup",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 481,
+          "end_line": 510
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 1309,
+          "end_line": 1368
+        }
+      ]
+    },
+    {
+      "id": "io",
+      "type": "backend",
+      "label": "Download I/O",
+      "sublabel": "Descriptor and byte coverage",
+      "sources": [
+        {
+          "path": "src/qrtunnel/downloads.py",
+          "line": 20,
+          "end_line": 126
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "type": "database",
+      "label": "History store",
+      "sublabel": "Completed send record",
+      "sources": [
+        {
+          "path": "src/qrtunnel/history.py",
+          "line": 95,
+          "end_line": 102
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": "message-1",
+      "from": "browser",
+      "to": "http",
+      "label": "GET /download/... with cookie",
+      "y": 168,
+      "variant": "emphasis"
+    },
+    {
+      "id": "message-2",
+      "from": "http",
+      "to": "io",
+      "label": "After auth and lease: open and parse range",
+      "y": 206
+    },
+    {
+      "id": "message-3",
+      "from": "http",
+      "to": "browser",
+      "label": "200 or 206, or 416 for bad span",
+      "y": 244,
+      "variant": "return"
+    },
+    {
+      "id": "message-4",
+      "from": "http",
+      "to": "io",
+      "label": "Write exact span, then recheck",
+      "y": 282
+    },
+    {
+      "id": "message-5",
+      "from": "io",
+      "to": "browser",
+      "label": "Response bytes",
+      "y": 320,
+      "variant": "return"
+    },
+    {
+      "id": "message-6",
+      "from": "http",
+      "to": "io",
+      "label": "Merge successful range coverage",
+      "y": 358
+    },
+    {
+      "id": "message-7",
+      "from": "http",
+      "to": "history",
+      "label": "On completion: record send",
+      "y": 396
+    }
+  ]
+}

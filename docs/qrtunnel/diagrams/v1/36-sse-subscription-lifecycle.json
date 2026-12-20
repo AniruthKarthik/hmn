@@ -1,0 +1,116 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Server-sent event subscription lifecycle",
+    "output": "docs/architecture/36-sse-subscription-lifecycle.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/AniruthKarthik/qrtunnel",
+      "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349"
+    },
+    "subtitle": "Recipient streams get status and authorized progress; the dashboard also gets full state and received-file notices."
+  },
+  "states": [
+    {
+      "id": "request",
+      "type": "start",
+      "label": "Stream requested",
+      "sublabel": "Listener-specific authorization",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 530,
+          "end_line": 552
+        }
+      ]
+    },
+    {
+      "id": "active",
+      "type": "active",
+      "label": "Subscribed",
+      "sublabel": "Bounded queue and initial snapshot",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 1036,
+          "end_line": 1051
+        },
+        {
+          "path": "src/qrtunnel/sync.py",
+          "line": 554,
+          "end_line": 561
+        }
+      ]
+    },
+    {
+      "id": "closed",
+      "type": "success",
+      "label": "Close sent",
+      "sublabel": "Session end signals the client",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 1052,
+          "end_line": 1069
+        },
+        {
+          "path": "src/qrtunnel/sync.py",
+          "line": 510,
+          "end_line": 521
+        }
+      ]
+    },
+    {
+      "id": "unsub",
+      "type": "success",
+      "label": "Unsubscribed",
+      "sublabel": "Always remove queue on exit",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 1070,
+          "end_line": 1074
+        },
+        {
+          "path": "src/qrtunnel/sync.py",
+          "line": 563,
+          "end_line": 566
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "request-active",
+      "from": "request",
+      "to": "active",
+      "label": "Authorize and admit"
+    },
+    {
+      "id": "active-closed",
+      "from": "active",
+      "to": "closed",
+      "label": "Session closes"
+    },
+    {
+      "id": "closed-unsub",
+      "from": "closed",
+      "to": "unsub",
+      "label": "Exit handler"
+    },
+    {
+      "id": "active-unsub",
+      "from": "active",
+      "to": "unsub",
+      "label": "Disconnect or revoked cookie"
+    }
+  ],
+  "mainPath": [
+    "request",
+    "active",
+    "closed",
+    "unsub"
+  ]
+}

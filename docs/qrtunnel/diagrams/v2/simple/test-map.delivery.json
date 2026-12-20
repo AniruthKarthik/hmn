@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "030b84d6-e218-4c25-b5a5-d7a9374380ea",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/leomarshall/qrtunnel/diagrams/qrtunnel/simple/test-map.json",
+  "output": "/home/leomarshall/qrtunnel/diagrams/qrtunnel/simple/test-map.html",
+  "specification": {
+    "sha256": "da99d691f7b43cfefaa2e3431731ad8549bda39858566f44abc9d68c7ff4ec18",
+    "bytes": 3053
+  },
+  "artifact": {
+    "sha256": "08ddaacf85b01e1ef2143084f4da67f71100419799bf08c45a505684ea1d95ea",
+    "bytes": 940515
+  }
+}

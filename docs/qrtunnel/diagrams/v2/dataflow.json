@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Incoming file data flow",
+    "output": "diagrams/qrtunnel/dataflow.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/AniruthKarthik/qrtunnel",
+      "revision": "b4ccc63512cb6835192e2db95d491b65814571a8"
+    }
+  },
+  "stages": [
+    {
+      "label": "Request"
+    },
+    {
+      "label": "Parse"
+    },
+    {
+      "label": "Spool"
+    },
+    {
+      "label": "Commit"
+    },
+    {
+      "label": "Outputs"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "label": "Multipart body",
+      "type": "external",
+      "sources": [
+        {
+          "path": "src/qrtunnel/ui/upload.py",
+          "line": 386,
+          "end_line": 408
+        }
+      ],
+      "stage": 0
+    },
+    {
+      "id": "parse",
+      "label": "Upload parser",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 604,
+          "end_line": 613
+        },
+        {
+          "path": "src/qrtunnel/uploads.py",
+          "line": 150,
+          "end_line": 177
+        }
+      ],
+      "stage": 1
+    },
+    {
+      "id": "temp",
+      "label": "Temporary spool",
+      "type": "database",
+      "sources": [
+        {
+          "path": "src/qrtunnel/uploads.py",
+          "line": 18,
+          "end_line": 79
+        }
+      ],
+      "stage": 2
+    },
+    {
+      "id": "publish",
+      "label": "Publish files",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/qrtunnel/uploads.py",
+          "line": 99,
+          "end_line": 148
+        },
+        {
+          "path": "src/qrtunnel/uploads.py",
+          "line": 169,
+          "end_line": 177
+        }
+      ],
+      "stage": 3
+    },
+    {
+      "id": "inbox",
+      "label": "Receive directory",
+      "type": "database",
+      "sources": [
+        {
+          "path": "src/qrtunnel/app.py",
+          "line": 404,
+          "end_line": 419
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 659,
+          "end_line": 681
+        }
+      ],
+      "stage": 4
+    },
+    {
+      "id": "receipt",
+      "label": "Upload receipt",
+      "type": "frontend",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 672,
+          "end_line": 696
+        }
+      ],
+      "stage": 4
+    }
+  ],
+  "flows": [
+    {
+      "id": "e-1",
+      "from": "input",
+      "to": "parse",
+      "label": "gated multipart"
+    },
+    {
+      "id": "e-2",
+      "from": "parse",
+      "to": "temp",
+      "label": "each file part"
+    },
+    {
+      "id": "e-3",
+      "from": "temp",
+      "to": "publish",
+      "label": "file + SHA-256"
+    },
+    {
+      "id": "e-4",
+      "from": "publish",
+      "to": "inbox",
+      "label": "file bytes"
+    },
+    {
+      "id": "e-5",
+      "from": "publish",
+      "to": "receipt",
+      "label": "names + sizes"
+    }
+  ]
+}

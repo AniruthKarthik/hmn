@@ -1,0 +1,183 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Provider attempt lifecycle",
+    "output": "docs/architecture/27-tunnel-lifecycle.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/AniruthKarthik/qrtunnel",
+      "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349"
+    },
+    "subtitle": "A direct LAN request returns before provider startup."
+  },
+  "states": [
+    {
+      "id": "select",
+      "type": "start",
+      "label": "Backend selected",
+      "sublabel": "Choose permitted sequence",
+      "sources": [
+        {
+          "path": "src/qrtunnel/tunnels.py",
+          "line": 529,
+          "end_line": 557
+        }
+      ]
+    },
+    {
+      "id": "attempt",
+      "type": "active",
+      "label": "Starting provider",
+      "sublabel": "Wait for URL or ready signal",
+      "sources": [
+        {
+          "path": "src/qrtunnel/tunnels.py",
+          "line": 386,
+          "end_line": 406
+        },
+        {
+          "path": "src/qrtunnel/tunnels.py",
+          "line": 451,
+          "end_line": 483
+        },
+        {
+          "path": "src/qrtunnel/tunnels.py",
+          "line": 157,
+          "end_line": 206
+        }
+      ]
+    },
+    {
+      "id": "live",
+      "type": "success",
+      "label": "Public URL active",
+      "sublabel": "Accepted provider owns URL",
+      "sources": [
+        {
+          "path": "src/qrtunnel/tunnels.py",
+          "line": 569,
+          "end_line": 579
+        }
+      ]
+    },
+    {
+      "id": "reaped",
+      "type": "waiting",
+      "label": "Failed attempt released",
+      "sublabel": "Stop provider and child",
+      "sources": [
+        {
+          "path": "src/qrtunnel/tunnels.py",
+          "line": 560,
+          "end_line": 568
+        },
+        {
+          "path": "src/qrtunnel/tunnels.py",
+          "line": 313,
+          "end_line": 328
+        }
+      ]
+    },
+    {
+      "id": "lan",
+      "type": "success",
+      "label": "LAN fallback",
+      "sublabel": "Local URL available",
+      "sources": [
+        {
+          "path": "src/qrtunnel/tunnels.py",
+          "line": 584,
+          "end_line": 589
+        }
+      ]
+    },
+    {
+      "id": "failed",
+      "type": "failure",
+      "label": "Startup failed",
+      "sublabel": "No eligible path or cancelled",
+      "sources": [
+        {
+          "path": "src/qrtunnel/tunnels.py",
+          "line": 584,
+          "end_line": 589
+        }
+      ]
+    },
+    {
+      "id": "stopped",
+      "type": "success",
+      "label": "Stopped",
+      "sublabel": "Agent or subprocess released",
+      "sources": [
+        {
+          "path": "src/qrtunnel/tunnels.py",
+          "line": 591,
+          "end_line": 596
+        },
+        {
+          "path": "src/qrtunnel/tunnels.py",
+          "line": 208,
+          "end_line": 226
+        },
+        {
+          "path": "src/qrtunnel/tunnels.py",
+          "line": 362,
+          "end_line": 368
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "select-attempt",
+      "from": "select",
+      "to": "attempt",
+      "label": "Start provider"
+    },
+    {
+      "id": "attempt-live",
+      "from": "attempt",
+      "to": "live",
+      "label": "Readiness succeeds"
+    },
+    {
+      "id": "live-stopped",
+      "from": "live",
+      "to": "stopped",
+      "label": "Session stops"
+    },
+    {
+      "id": "attempt-reaped",
+      "from": "attempt",
+      "to": "reaped",
+      "label": "Unavailable or timeout"
+    },
+    {
+      "id": "reaped-attempt",
+      "from": "reaped",
+      "to": "attempt",
+      "label": "Next eligible provider"
+    },
+    {
+      "id": "reaped-lan",
+      "from": "reaped",
+      "to": "lan",
+      "label": "No public result"
+    },
+    {
+      "id": "reaped-failed",
+      "from": "reaped",
+      "to": "failed",
+      "label": "No LAN or cancelled"
+    }
+  ],
+  "mainPath": [
+    "select",
+    "attempt",
+    "live",
+    "stopped"
+  ]
+}

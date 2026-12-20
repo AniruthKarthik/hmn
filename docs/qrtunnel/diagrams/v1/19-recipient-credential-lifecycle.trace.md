@@ -1,0 +1,13 @@
+# Recipient credential lifecycle source trace
+
+Commit `072420c4c399c3ad0e26188a3e33d72baf30e349`
+
+| Element | Claim | Evidence |
+| --- | --- | --- |
+| empty | No token — Login needs an enabled PIN | [src/qrtunnel/auth.py:18–26](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/auth.py#L18-L26), [src/qrtunnel/auth.py:35–39](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/auth.py#L35-L39) |
+| issued | Active token — On successful PIN comparison | [src/qrtunnel/auth.py:51–66](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/auth.py#L51-L66) |
+| expired | Expired token — Dropped on subsequent auth check | [src/qrtunnel/auth.py:28–34](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/auth.py#L28-L34), [src/qrtunnel/auth.py:68–72](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/auth.py#L68-L72) |
+| revoked | Revoked token — Share replacement or shutdown | [src/qrtunnel/sync.py:406–437](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/sync.py#L406-L437), [src/qrtunnel/sync.py:510–521](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/sync.py#L510-L521) |
+| empty-issued | Valid PIN under limits | [src/qrtunnel/auth.py:35–66](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/auth.py#L35-L66) |
+| issued-expired | Lifetime elapsed | [src/qrtunnel/auth.py:12–16](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/auth.py#L12-L16), [src/qrtunnel/auth.py:28–34](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/auth.py#L28-L34), [src/qrtunnel/auth.py:68–72](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/auth.py#L68-L72) |
+| issued-revoked | Reset credential map | [src/qrtunnel/auth.py:22–26](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/auth.py#L22-L26), [src/qrtunnel/sync.py:428–433](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/sync.py#L428-L433), [src/qrtunnel/sync.py:510–521](https://github.com/AniruthKarthik/qrtunnel/blob/072420c4c399c3ad0e26188a3e33d72baf30e349/src/qrtunnel/sync.py#L510-L521) |

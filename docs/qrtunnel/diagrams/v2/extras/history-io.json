@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "History write and read paths",
+    "output": "diagrams/qrtunnel/extras/history-io.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/AniruthKarthik/qrtunnel",
+      "revision": "b4ccc63512cb6835192e2db95d491b65814571a8"
+    }
+  },
+  "stages": [
+    {
+      "label": "Transfer"
+    },
+    {
+      "label": "Storage"
+    },
+    {
+      "label": "Query"
+    },
+    {
+      "label": "Display"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "engine",
+      "label": "Transfer engine",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 647,
+          "end_line": 681
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 1233,
+          "end_line": 1258
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 1338,
+          "end_line": 1392
+        }
+      ],
+      "stage": 0
+    },
+    {
+      "id": "history",
+      "label": "SQLite history",
+      "type": "database",
+      "sources": [
+        {
+          "path": "src/qrtunnel/history.py",
+          "line": 13,
+          "end_line": 48
+        },
+        {
+          "path": "src/qrtunnel/history.py",
+          "line": 77,
+          "end_line": 102
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 756,
+          "end_line": 781
+        }
+      ],
+      "stage": 1
+    },
+    {
+      "id": "reader",
+      "label": "History API",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 756,
+          "end_line": 768
+        },
+        {
+          "path": "src/qrtunnel/history.py",
+          "line": 77,
+          "end_line": 89
+        }
+      ],
+      "stage": 2
+    },
+    {
+      "id": "host",
+      "label": "Host dashboard",
+      "type": "frontend",
+      "sources": [
+        {
+          "path": "src/qrtunnel/ui/assets/dashboard.js",
+          "line": 252,
+          "end_line": 278
+        },
+        {
+          "path": "src/qrtunnel/ui/assets/dashboard.js",
+          "line": 534,
+          "end_line": 558
+        },
+        {
+          "path": "src/qrtunnel/ui/assets/dashboard.js",
+          "line": 651,
+          "end_line": 683
+        }
+      ],
+      "stage": 3
+    }
+  ],
+  "flows": [
+    {
+      "id": "e-1",
+      "from": "engine",
+      "to": "history",
+      "label": "completion row"
+    },
+    {
+      "id": "e-2",
+      "from": "history",
+      "to": "reader",
+      "label": "paged rows"
+    },
+    {
+      "id": "e-3",
+      "from": "reader",
+      "to": "host",
+      "label": "JSON and cursor"
+    }
+  ]
+}

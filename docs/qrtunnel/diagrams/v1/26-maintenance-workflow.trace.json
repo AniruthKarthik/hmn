@@ -1,0 +1,160 @@
+[
+  {
+    "element": "startup",
+    "claim": "Startup / clean \u2014 Run staging sweep",
+    "sources": [
+      {
+        "path": "src/qrtunnel/app.py",
+        "line": 450,
+        "end_line": 467
+      }
+    ]
+  },
+  {
+    "element": "inspect",
+    "claim": "Check stage ownership \u2014 Skip live owners and symlinks",
+    "sources": [
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 90,
+        "end_line": 109
+      }
+    ]
+  },
+  {
+    "element": "clean",
+    "claim": "Reclaim or skip \u2014 Count confirmed deletion",
+    "sources": [
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 110,
+        "end_line": 126
+      }
+    ]
+  },
+  {
+    "element": "open",
+    "claim": "History access \u2014 Read or write store",
+    "sources": [
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 77,
+        "end_line": 102
+      }
+    ]
+  },
+  {
+    "element": "version",
+    "claim": "Read version \u2014 SQLite PRAGMA user_version",
+    "sources": [
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 24,
+        "end_line": 42
+      }
+    ]
+  },
+  {
+    "element": "migrate",
+    "claim": "Migrate version 0 \u2014 Create table and import JSON",
+    "sources": [
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 38,
+        "end_line": 75
+      }
+    ]
+  },
+  {
+    "element": "query",
+    "claim": "Execute operation \u2014 Page, clear or record",
+    "sources": [
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 77,
+        "end_line": 102
+      }
+    ]
+  },
+  {
+    "element": "startup-inspect",
+    "claim": "Inspect stages",
+    "sources": [
+      {
+        "path": "src/qrtunnel/app.py",
+        "line": 450,
+        "end_line": 467
+      },
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 90,
+        "end_line": 109
+      }
+    ]
+  },
+  {
+    "element": "inspect-clean",
+    "claim": "Safe to remove",
+    "sources": [
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 98,
+        "end_line": 126
+      }
+    ]
+  },
+  {
+    "element": "open-version",
+    "claim": "Open SQLite",
+    "sources": [
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 24,
+        "end_line": 36
+      }
+    ]
+  },
+  {
+    "element": "version-migrate",
+    "claim": "Version missing",
+    "sources": [
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 30,
+        "end_line": 59
+      }
+    ]
+  },
+  {
+    "element": "version-query",
+    "claim": "Already initialized",
+    "sources": [
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 30,
+        "end_line": 42
+      },
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 77,
+        "end_line": 102
+      }
+    ]
+  },
+  {
+    "element": "migrate-query",
+    "claim": "Commit schema v1",
+    "sources": [
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 38,
+        "end_line": 59
+      },
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 77,
+        "end_line": 102
+      }
+    ]
+  }
+]

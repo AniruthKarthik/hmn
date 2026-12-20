@@ -1,10 +1,10 @@
 %-------------------------
 % Resume in LaTeX
 % Author: Aniruth Karthik
-% Updated: June 2026
+% Updated: December 2026
 %-------------------------
 
-\documentclass[letterpaper,11pt]{article}
+\documentclass[letterpaper,10pt]{article}
 
 \usepackage{latexsym}
 \usepackage[empty]{fullpage}
@@ -17,7 +17,6 @@
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
-\usepackage{fontawesome5}
 \usepackage{multicol}
 \usepackage[T1]{fontenc}
 \usepackage{charter}
@@ -50,6 +49,7 @@
   \vspace{2pt}\scshape\raggedright\large\bfseries
 }{}{0em}{}[\color{black}\titlerule \vspace{-4pt}]
 
+\titlespacing*{\section}{0pt}{12pt}{9pt}
 \pdfgentounicode=1
 
 %-------------------------
@@ -59,7 +59,7 @@
 }
 
 \newcommand{\resumeSubheading}[4]{
-  \vspace{-2pt}\item
+  \vspace{3pt}\item
   \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
     \textbf{#1} & \textbf{\small #2} \\
     \textit{\small#3} & \textit{\small #4} \\
@@ -82,13 +82,15 @@
 \begin{document}
 
 %----------HEADING----------
+% Plain-text contact line (no icon fonts) so ATS parsers read it cleanly
 \begin{center}
-    {\Huge \scshape Aniruth Karthik} \\ \vspace{6pt}
+    {\Huge \scshape Aniruth Karthik} \\ \vspace{4pt}
+    {\small Backend \& AI Systems Developer \( | \) Coimbatore, Tamil Nadu, India} \\ \vspace{3pt}
     \small
-    \faPhone\ +91 9952546399 \( | \)
-    \href{mailto:aniruthkarthik10@gmail.com}{\faEnvelope\ \underline{aniruthkarthik10@gmail.com}} \( | \)
-    \href{https://linkedin.com/in/aniruthkarthik}{\faLinkedin\ \underline{linkedin.com/in/aniruthkarthik}} \( | \)
-    \href{https://github.com/AniruthKarthik}{\faGithub\ \underline{github.com/AniruthKarthik}}
+    +91 9952546399 \( | \)
+    \href{mailto:aniruthkarthik10@gmail.com}{\underline{aniruthkarthik10@gmail.com}} \( | \)
+    \href{https://linkedin.com/in/aniruthkarthik}{\underline{linkedin.com/in/aniruthkarthik}} \( | \)
+    \href{https://github.com/AniruthKarthik}{\underline{github.com/AniruthKarthik}}
     \vspace{-8pt}
 \end{center}
 
@@ -97,32 +99,10 @@
   \resumeSubHeadingListStart
     \resumeSubheading
       {Amrita Vishwa Vidyapeetham}{Coimbatore, Tamil Nadu}
-      {B.Tech in Computer Science -- CGPA: 8.63}{\textit{Expected July 2028}}
+      {B.Tech in Computer Science -- CGPA: 8.43}{\textit{Expected July 2028}}
       \resumeItemListStart
         \resumeItem{Coursework: Data Structures \& Algorithms, Operating Systems, OOP, Computer Architecture, Discrete Mathematics, Linear Algebra}
       \resumeItemListEnd
-  \resumeSubHeadingListEnd
-
-%-----------EXPERIENCE-----------
-\section{Experience}
-  \resumeSubHeadingListStart
-
-    \resumeSubheading
-      {Software Developer Intern}{Apr 2026 -- May 2026}
-      {GIEOM Business Solutions Pvt.\ Ltd}{Remote}
-      \resumeItemListStart
-        \resumeItem{Built backend pipelines to ingest, validate, and convert workflow data across JSON, XML, XLSX, and CSV, keeping schemas interoperable across business systems}
-        \resumeItem{Integrated speech-to-text and text-to-speech services via REST APIs; extended BPMN diagramming tool to support embedded text and images}
-      \resumeItemListEnd
-
-    \resumeSubheading
-      {Tech Head}{July 2026 -- Present}
-      {IDEA Amrita -- Student Tech Club, Amrita Vishwa Vidyapeetham}{Coimbatore, Tamil Nadu}
-      \resumeItemListStart
-        \resumeItem{Lead the club's technical team: plan, assign, and review work on product development projects from idea to deployment}
-        \resumeItem{Oversee the club’s technical infrastructure and operations, managing databases and systems for member records, project tracking, and internal workflows.}
-      \resumeItemListEnd
-
   \resumeSubHeadingListEnd
 
 %-----------TECHNICAL SKILLS-----------
@@ -130,12 +110,35 @@
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
      \textbf{Languages}{: Go, Python, TypeScript, C++, Java, C, SQL} \\
-     \textbf{AI \& ML}{: PyTorch, Reinforcement Learning (PPO), GNNs, LLM Applications, Multi-Agent Systems} \\
-     \textbf{Backend \& Infra}{: REST APIs, WebSockets, Concurrency, PostgreSQL, Redis, SQLite, Docker, Linux, CI/CD (GitHub Actions)} \\
-     \textbf{Tools}{: Git, Bash, React, Next.js}
+     \textbf{AI \& ML}{: PyTorch, Reinforcement Learning (PPO), Graph Neural Networks (GATv2), LLM Applications, Multi-Agent Systems, Gymnasium} \\
+     \textbf{Backend \& Infra}{: REST APIs, WebSockets, Concurrency, PostgreSQL, Redis, SQLite, Supabase, Docker, Linux, CI/CD (GitHub Actions)} \\
+     \textbf{Frontend \& Tools}{: React, Next.js, Git, Bash, Make, pytest}
     }}
  \end{itemize}
  \vspace{-18.5pt}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Technical Lead (Tech Head)}{July 2026 -- Present}
+      {IDEA Amrita -- Student Tech Club, Amrita Vishwa Vidyapeetham}{Coimbatore, Tamil Nadu}
+      \resumeItemListStart
+        \resumeItem{Lead the club's technical team, planning, assigning, and reviewing work on product development projects from idea to deployment}
+        \resumeItem{Automated the club's engineering operations with GitHub Actions workflows, covering project reviews, database backend management, and GitHub organization administration, replacing manual coordination with repeatable, auditable processes}
+        \resumeItem{Built an onboarding system on a GitHub App where members request org access by opening an issue, with optional maintainer approval, self-recovering request queue, and no manual invites or shared tokens}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Software Developer Intern}{Apr 2026 -- May 2026}
+      {GIEOM Business Solutions Pvt.\ Ltd}{Remote}
+      \resumeItemListStart
+        \resumeItem{Built backend pipelines to ingest, validate, and convert workflow data across JSON, XML, XLSX, and CSV, keeping schemas interoperable across business systems}
+        \resumeItem{Integrated speech-to-text and text-to-speech services via REST APIs; extended the BPMN diagramming tool to support embedded text and images}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
 
 %-----------PROJECTS-----------
 \section{Projects}
@@ -143,33 +146,34 @@
     \vspace{-6pt}
 
     \resumeProjectHeading
-      {\textbf{LLM Orchestrator} \( | \) \emph{Go, TypeScript, PostgreSQL, WebSockets, Docker} \( | \) \href{https://github.com/AniruthKarthik/llm-orchestrator}{\underline{github.com/AniruthKarthik/llm-orchestrator}}}{}
+      {\textbf{LLM Orchestrator} \( | \) \emph{Go, TypeScript, React, PostgreSQL, WebSockets, Docker} \( | \) \href{https://github.com/AniruthKarthik/llm-orchestrator}{\underline{github.com/AniruthKarthik/llm-orchestrator}}}{}
       \resumeItemListStart
-        \resumeItem{Architected a Go DAG engine (topological sort) that parallelizes multi-agent AI workflows with automatic retries and stage-level checkpointing}
-        \resumeItem{Built a unified API over OpenAI, Anthropic, Groq, and Gemini with token-aware context management}
+        \resumeItem{Built an AI workflow platform for teams automating multi-step work such as research: a Go DAG scheduler runs independent steps in parallel with retries and checkpointing, and PostgreSQL run history resumes interrupted runs without re-billing provider calls}
+        \resumeItem{Cut vendor risk and cost surprises with one API over 4 LLM providers (OpenAI, Anthropic, Groq, Gemini), per-run token and cost telemetry, and human approval gates}
       \resumeItemListEnd
-      \vspace{-15pt}
+      \vspace{-7pt}
 
     \resumeProjectHeading
       {\textbf{Mini Metro AI} \( | \) \emph{Go, Python, PyTorch, CGO, WebSockets} \( | \) \href{https://github.com/AniruthKarthik/mini-metro}{\underline{github.com/AniruthKarthik/mini-metro}}}{}
       \resumeItemListStart
-        \resumeItem{Engineered a deterministic Go simulation engine with A* routing, CGO bindings for vectorized Python RL environments, and a WebSocket visualization server}
-        \resumeItem{Built an RL pipeline (PPO, GAE, LSTM) with a 2-layer Graph Attention Network and potential-based reward shaping across a 4-stage curriculum on 4 city topologies}
+        \resumeItem{Built a simulation-first decision-support prototype for network planning, where an RL agent allocates scarce resources (lines, trains, tunnels) on a deterministic Go engine exposed to Python via CGO, so strategies are tested cheaply before real spend}
+        \resumeItem{Trained a PPO agent (GAE, LSTM, 2-layer GATv2) over 13 hierarchical actions, with reward shaping and a 4-stage curriculum across 4 city maps to prevent policy collapse}
       \resumeItemListEnd
-      \vspace{-15pt}
+      \vspace{-7pt}
+
+    \resumeProjectHeading
+      {\textbf{qrtunnel} \( | \) \emph{Python, SSH, HTTP/TCP, PyPI} \( | \) \href{https://github.com/AniruthKarthik/qrtunnel}{\underline{github.com/AniruthKarthik/qrtunnel}}}{}
+      \resumeItemListStart
+        \resumeItem{Built a file-sharing tool (Web UI, TUI, CLI) for teams moving large files without email size limits, cloud storage costs, or third-party accounts: QR-code access across 4 backends (LAN, SSH, Cloudflare, ngrok), PIN-protected LAN sessions, and two-way transfers}
+        \resumeItem{Engineered a streaming ZIP engine (exact Content-Length precomputed, no buffering) plus kernel zero-copy file serving that holds memory flat at ${\sim}$2\,MB from 250\,MB up to 10\,GB folders, where in-memory zipping needs 1\,GB per GB and runs out of memory, with time-to-first-byte under 1\,ms and Zip64 verified on 5\,GB files; 120+ pytest tests, shipped on PyPI with rolling releases and CI/CD}
+      \resumeItemListEnd
+      \vspace{-7pt}
 
     \resumeProjectHeading
       {\textbf{Supabase GitOps} \( | \) \emph{GitHub Actions, PostgreSQL, Docker, Bash} \( | \) \href{https://github.com/AniruthKarthik/supabase-gitops}{\underline{github.com/AniruthKarthik/supabase-gitops}}}{}
       \resumeItemListStart
-        \resumeItem{Built an open-source template of 12 GitHub Actions workflows for Supabase Postgres: migration lint/deploy with snapshots, drift capture into Git, and staging-to-production promotion with approval gate}
-        \resumeItem{Added AES-256 encrypted backups with SHA-256 manifests, restore drills with 4 negative tests, and an RLS audit run as \texttt{anon}, \texttt{authenticated}, \texttt{service\_role}}
-      \resumeItemListEnd
-      \vspace{-15pt}
-
-    \resumeProjectHeading
-      {\textbf{qrtunnel} \( | \) \emph{Python, SSH, TCP/IP} \( | \) \href{https://github.com/AniruthKarthik/qrtunnel}{\underline{github.com/AniruthKarthik/qrtunnel}}}{}
-      \resumeItemListStart
-        \resumeItem{Built a cross-platform file transfer tool with LAN/WAN dual-path routing via a local TCP server and SSH reverse tunnels behind NAT; published to PyPI across 8 releases with CI/CD}
+        \resumeItem{Gave teams without a DBA enterprise-style database release practices for free: 13 GitHub Actions workflows for PR-time migration linting (under 20\,s), drift capture into Git, and staging-to-production promotion behind an approval gate}
+        \resumeItem{Reduced data-loss and security risk with scheduled AES-256 encrypted backups (SHA-256 manifests, 90-day retention), automated restore drills with 4 negative tests proving backups recover, and an RLS audit run as \texttt{anon}, \texttt{authenticated}, \texttt{service\_role}}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -177,14 +181,12 @@
 %-----------OPEN SOURCE-----------
 \section{Open Source Contributions}
   \resumeSubHeadingListStart
-    \vspace{-6pt}
-    \resumeProjectHeading
-      {\emph{Go, TypeScript, PostgreSQL} \( | \) \href{https://github.com/AniruthKarthik}{\underline{github.com/AniruthKarthik}}}{}
-      \resumeItemListStart
-        \resumeItem{\href{https://github.com/excalidraw/excalidraw}{\underline{excalidraw/excalidraw}} (70k\texttt{+} stars): built a highlighter tool with blend-mode rendering and responsive toolbar slots}
-        \resumeItem{\href{https://github.com/dolthub/doltgresql}{\underline{doltgresql}}: fixed PL/pgSQL substitution bugs for PostgreSQL wire-protocol compatibility; \href{https://github.com/hasmcp/hasmcp-ce}{\underline{hasmcp-ce}}: enforced 32-char minimum JWT secrets}
-        \resumeItem{\href{https://github.com/gomods/athens}{\underline{gomods/athens}}: added DB param to Redis Sentinel SingleFlight config; \href{https://github.com/voss-labs/vask}{\underline{voss-labs/vask}}: TUI error handling and OSC~8 hyperlinks; \href{https://github.com/purpleidea/mgmt}{\underline{purpleidea/mgmt}}: config management fix; more on GitHub}
-      \resumeItemListEnd
+    \item[]
+      \begin{itemize}
+        \resumeItem{\href{https://github.com/dolthub/doltgresql}{\underline{dolthub/doltgresql}} (2k\texttt{+} stars, Postgres-compatible versioned DB): 2 merged PRs lowering migration cost for Postgres users, fixing PL/pgSQL variable substitution that corrupted column references and formatting missing-operator errors to match Postgres}
+        \resumeItem{\href{https://github.com/gomods/athens}{\underline{gomods/athens}} (4.8k\texttt{+} stars, Go module proxy): merged Redis Sentinel database selection across config, proxy wiring, tests, and docs, so teams on Sentinel can configure it like other Redis modes}
+        \resumeItem{\href{https://github.com/openml/openml-python}{\underline{openml/openml-python}}: merged fix for an unregistered \texttt{test\_server} pytest marker, renaming markers across CI and the test suite}
+      \end{itemize}
   \resumeSubHeadingListEnd
 
 %-------------------------------------------

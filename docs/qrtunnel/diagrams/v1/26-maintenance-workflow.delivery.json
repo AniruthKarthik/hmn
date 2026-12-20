@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "84656489-0f18-4c75-b649-b4d1e85a5942",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/home/leomarshall/qrtunnel/docs/architecture/26-maintenance-workflow.json",
+  "output": "/home/leomarshall/qrtunnel/docs/architecture/26-maintenance-workflow.html",
+  "specification": {
+    "sha256": "e6a9461605db67532379a18754e244a7d1669ade90d3eb37b9d09d9f4b3f2d31",
+    "bytes": 3657
+  },
+  "artifact": {
+    "sha256": "27680ff071ada2a17efe9313f7167ecf93d72f85a5ca21b98c2acc3701d3ba4c",
+    "bytes": 937981
+  }
+}

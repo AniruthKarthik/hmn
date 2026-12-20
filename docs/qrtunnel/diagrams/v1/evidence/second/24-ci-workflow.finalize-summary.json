@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/leomarshall/qrtunnel/docs/architecture/24-ci-workflow.json",
+    "sha256": "358cbea106dbc736d1e8a723c744645ea0cd743ced3f359b68ae776b670bc61f",
+    "bytes": 3211
+  },
+  "artifact": {
+    "path": "/home/leomarshall/qrtunnel/docs/architecture/24-ci-workflow.html",
+    "sha256": "0e802218a52e98f6c9cf31c04708a57bffd52e79a8fd5b2a31fb80dbeb524ec3",
+    "bytes": 935962
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/second/24-ci-workflow.finalize.json",
+    "summaryReceipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/second/24-ci-workflow.finalize-summary.json",
+    "browserCheckReceipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/second/24-ci-workflow.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349",
+    "count": 6
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-16T15:42:32.737Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4466,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

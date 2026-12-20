@@ -1,0 +1,126 @@
+[
+  {
+    "element": "new",
+    "claim": "No tracked span \u2014 Identity includes cookie and ETag",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1394,
+        "end_line": 1399
+      },
+      {
+        "path": "src/qrtunnel/downloads.py",
+        "line": 96,
+        "end_line": 110
+      }
+    ]
+  },
+  {
+    "element": "partial",
+    "claim": "Partial coverage \u2014 Merge unique completed spans",
+    "sources": [
+      {
+        "path": "src/qrtunnel/downloads.py",
+        "line": 102,
+        "end_line": 117
+      }
+    ]
+  },
+  {
+    "element": "complete",
+    "claim": "Full coverage \u2014 First complete coverage logged",
+    "sources": [
+      {
+        "path": "src/qrtunnel/downloads.py",
+        "line": 118,
+        "end_line": 126
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1397,
+        "end_line": 1417
+      }
+    ]
+  },
+  {
+    "element": "evicted",
+    "claim": "Coverage evicted \u2014 Age and capacity limits",
+    "sources": [
+      {
+        "path": "src/qrtunnel/downloads.py",
+        "line": 102,
+        "end_line": 123
+      }
+    ]
+  },
+  {
+    "element": "new-partial",
+    "claim": "Record written range",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1382,
+        "end_line": 1399
+      },
+      {
+        "path": "src/qrtunnel/downloads.py",
+        "line": 102,
+        "end_line": 117
+      }
+    ]
+  },
+  {
+    "element": "partial-complete",
+    "claim": "All bytes covered",
+    "sources": [
+      {
+        "path": "src/qrtunnel/downloads.py",
+        "line": 118,
+        "end_line": 126
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1397,
+        "end_line": 1417
+      }
+    ]
+  },
+  {
+    "element": "new-complete",
+    "claim": "One span covers file",
+    "sources": [
+      {
+        "path": "src/qrtunnel/downloads.py",
+        "line": 110,
+        "end_line": 126
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1397,
+        "end_line": 1417
+      }
+    ]
+  },
+  {
+    "element": "partial-evicted",
+    "claim": "Age or capacity",
+    "sources": [
+      {
+        "path": "src/qrtunnel/downloads.py",
+        "line": 102,
+        "end_line": 123
+      }
+    ]
+  },
+  {
+    "element": "complete-evicted",
+    "claim": "Age or capacity",
+    "sources": [
+      {
+        "path": "src/qrtunnel/downloads.py",
+        "line": 102,
+        "end_line": 123
+      }
+    ]
+  }
+]

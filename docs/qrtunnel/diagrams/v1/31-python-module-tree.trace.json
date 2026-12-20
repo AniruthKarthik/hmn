@@ -1,0 +1,257 @@
+[
+  {
+    "element": "package",
+    "claim": "qrtunnel \u2014 Runtime Python package",
+    "sources": [
+      {
+        "path": "src/qrtunnel"
+      }
+    ]
+  },
+  {
+    "element": "package-app",
+    "claim": "Contains app.py",
+    "sources": [
+      {
+        "path": "src/qrtunnel/app.py",
+        "line": 436,
+        "end_line": 586
+      }
+    ]
+  },
+  {
+    "element": "app",
+    "claim": "app.py \u2014 CLI dispatch and listeners",
+    "sources": [
+      {
+        "path": "src/qrtunnel/app.py",
+        "line": 436,
+        "end_line": 586
+      }
+    ]
+  },
+  {
+    "element": "package-server",
+    "claim": "Contains server.py",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 444,
+        "end_line": 613
+      }
+    ]
+  },
+  {
+    "element": "server",
+    "claim": "server.py \u2014 Routes and transfer orchestration",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 444,
+        "end_line": 613
+      }
+    ]
+  },
+  {
+    "element": "package-sync",
+    "claim": "Contains sync.py",
+    "sources": [
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 164,
+        "end_line": 229
+      },
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 340,
+        "end_line": 368
+      }
+    ]
+  },
+  {
+    "element": "sync",
+    "claim": "sync.py \u2014 Session state, events and cleanup",
+    "sources": [
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 164,
+        "end_line": 229
+      },
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 340,
+        "end_line": 368
+      }
+    ]
+  },
+  {
+    "element": "package-io",
+    "claim": "Contains File I/O modules",
+    "sources": [
+      {
+        "path": "src/qrtunnel/uploads.py",
+        "line": 150,
+        "end_line": 177
+      },
+      {
+        "path": "src/qrtunnel/downloads.py",
+        "line": 58,
+        "end_line": 90
+      },
+      {
+        "path": "src/qrtunnel/zip_stream.py",
+        "line": 207,
+        "end_line": 294
+      }
+    ]
+  },
+  {
+    "element": "io",
+    "claim": "File I/O modules \u2014 Multipart, spans and ZIP",
+    "sources": [
+      {
+        "path": "src/qrtunnel/uploads.py",
+        "line": 150,
+        "end_line": 177
+      },
+      {
+        "path": "src/qrtunnel/downloads.py",
+        "line": 58,
+        "end_line": 90
+      },
+      {
+        "path": "src/qrtunnel/zip_stream.py",
+        "line": 207,
+        "end_line": 294
+      }
+    ]
+  },
+  {
+    "element": "package-connect",
+    "claim": "Contains Connectivity modules",
+    "sources": [
+      {
+        "path": "src/qrtunnel/tunnels.py",
+        "line": 529,
+        "end_line": 589
+      },
+      {
+        "path": "src/qrtunnel/utils.py",
+        "line": 242,
+        "end_line": 273
+      }
+    ]
+  },
+  {
+    "element": "connect",
+    "claim": "Connectivity modules \u2014 Provider launch and LAN selection",
+    "sources": [
+      {
+        "path": "src/qrtunnel/tunnels.py",
+        "line": 529,
+        "end_line": 589
+      },
+      {
+        "path": "src/qrtunnel/utils.py",
+        "line": 242,
+        "end_line": 273
+      }
+    ]
+  },
+  {
+    "element": "package-state",
+    "claim": "Contains Durable state modules",
+    "sources": [
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 17,
+        "end_line": 59
+      },
+      {
+        "path": "src/qrtunnel/settings.py",
+        "line": 50,
+        "end_line": 93
+      }
+    ]
+  },
+  {
+    "element": "state",
+    "claim": "Durable state modules \u2014 SQLite history and local JSON",
+    "sources": [
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 17,
+        "end_line": 59
+      },
+      {
+        "path": "src/qrtunnel/settings.py",
+        "line": 50,
+        "end_line": 93
+      }
+    ]
+  },
+  {
+    "element": "package-present",
+    "claim": "Contains Presentation modules",
+    "sources": [
+      {
+        "path": "src/qrtunnel/tui.py",
+        "line": 309,
+        "end_line": 342
+      },
+      {
+        "path": "src/qrtunnel/qr.py",
+        "line": 10,
+        "end_line": 40
+      },
+      {
+        "path": "src/qrtunnel/ui/__init__.py",
+        "line": 3,
+        "end_line": 17
+      }
+    ]
+  },
+  {
+    "element": "present",
+    "claim": "Presentation modules \u2014 TUI, QR, browser and portals",
+    "sources": [
+      {
+        "path": "src/qrtunnel/tui.py",
+        "line": 309,
+        "end_line": 342
+      },
+      {
+        "path": "src/qrtunnel/qr.py",
+        "line": 10,
+        "end_line": 40
+      },
+      {
+        "path": "src/qrtunnel/ui/__init__.py",
+        "line": 3,
+        "end_line": 17
+      }
+    ]
+  },
+  {
+    "element": "package-auth",
+    "claim": "Contains auth.py",
+    "sources": [
+      {
+        "path": "src/qrtunnel/auth.py",
+        "line": 11,
+        "end_line": 72
+      }
+    ]
+  },
+  {
+    "element": "auth",
+    "claim": "auth.py \u2014 PIN, token and login limits",
+    "sources": [
+      {
+        "path": "src/qrtunnel/auth.py",
+        "line": 11,
+        "end_line": 72
+      }
+    ]
+  }
+]

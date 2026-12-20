@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "6d8908d7-e235-4d78-a7de-5350df034c10",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/leomarshall/qrtunnel/docs/architecture/01-system-architecture.json",
+  "output": "/home/leomarshall/qrtunnel/docs/architecture/01-system-architecture.html",
+  "specification": {
+    "sha256": "c0599973261adfeeb17864c1d016529e366f7602cab6834a87812ac753f2c2f4",
+    "bytes": 7834
+  },
+  "artifact": {
+    "sha256": "080d041ea5631281b02260a957a09e8a1ce218199d648f25a42a9b910afd3d73",
+    "bytes": 969158
+  }
+}

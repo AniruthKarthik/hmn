@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "title": "How QRTunnel moves files",
+  "intro": "One host process prepares a share. Another browser authenticates and transfers bytes.",
+  "outro": "The recipient listener moves file bytes. The dashboard controls the session and reads local history.",
+  "scenes": [
+    {
+      "title": "The host creates a share",
+      "points": [
+        {"anchor":"dashboard","via":"operator-dashboard","title":"Open the local dashboard","text":"The host listener binds only to IPv4 loopback. It has its own API cookie and checks the origin of writes.","caption":"The host opens the loopback dashboard."},
+        {"anchor":"session","via":"dashboard-session","title":"Publish the session","text":"The dashboard can upload its own selected files to private staging. A successful transition publishes the paths, URL, and QR together.","caption":"The host publishes the share and presents its QR code."}
+      ]
+    },
+    {
+      "title": "The recipient joins",
+      "points": [
+        {"anchor":"http","via":"recipient-http","title":"Reach the separate listener","text":"LAN recipients use direct HTTP. When the host selects a public provider, its HTTPS URL forwards to the recipient listener.","caption":"The recipient opens the LAN link or the configured public URL."},
+        {"anchor":"auth","via":"http-auth","title":"Exchange the PIN for a cookie","text":"The recipient proves the four-digit host PIN, subject to attempt limits. The credential is scoped to the current share.","caption":"The recipient signs in with the host PIN."}
+      ]
+    },
+    {
+      "title": "Transfer and record",
+      "points": [
+        {"anchor":"transfer","via":"http-transfer","title":"Stream the transfer","text":"The server writes a file range or a stored ZIP, or validates multipart uploads before publishing them.","caption":"The recipient streams a download or posts files to the host."},
+        {"anchor":"history","via":"transfer-history","title":"Record transfer metadata","text":"Successful file I/O can be recorded in local SQLite history. ZIP rows have no SHA-256 digest.","caption":"The host records transfer metadata locally."}
+      ]
+    }
+  ]
+}

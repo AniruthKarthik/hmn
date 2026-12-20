@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "2a65edda-7874-463b-8e48-063f415b3d70",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "/home/leomarshall/qrtunnel/diagrams/qrtunnel/dataflow.json",
+  "output": "/home/leomarshall/qrtunnel/diagrams/qrtunnel/dataflow.html",
+  "specification": {
+    "sha256": "37eab053d036e3e2337a995e944036dad5e448bb6e435fd43225ab9df01733a9",
+    "bytes": 2994
+  },
+  "artifact": {
+    "sha256": "1fbd581cbebcc2c2ea231ae7c74cd4d11a7eb980f24129ae5e1da1154974f1d9",
+    "bytes": 930489
+  }
+}

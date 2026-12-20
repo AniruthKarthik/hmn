@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Transfer engine internals",
+    "output": "docs/architecture/04-file-engine.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/AniruthKarthik/qrtunnel",
+      "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349"
+    },
+    "subtitle": "File data streams through descriptors or private ingest files."
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "request",
+      "type": "backend",
+      "label": "HTTP handler",
+      "sublabel": "Transfer framing and selection",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 627,
+          "end_line": 667
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 1309,
+          "end_line": 1355
+        }
+      ]
+    },
+    {
+      "id": "download",
+      "type": "backend",
+      "label": "File span writer",
+      "sublabel": "sendfile or buffered writes",
+      "sources": [
+        {
+          "path": "src/qrtunnel/downloads.py",
+          "line": 20,
+          "end_line": 90
+        }
+      ]
+    },
+    {
+      "id": "zip",
+      "type": "backend",
+      "label": "ZIP layout and writer",
+      "sublabel": "Stored entries and ZIP64",
+      "sources": [
+        {
+          "path": "src/qrtunnel/zip_stream.py",
+          "line": 128,
+          "end_line": 146
+        },
+        {
+          "path": "src/qrtunnel/zip_stream.py",
+          "line": 207,
+          "end_line": 294
+        }
+      ]
+    },
+    {
+      "id": "upload",
+      "type": "backend",
+      "label": "Multipart target",
+      "sublabel": "Stream and hash parts",
+      "sources": [
+        {
+          "path": "src/qrtunnel/uploads.py",
+          "line": 18,
+          "end_line": 60
+        },
+        {
+          "path": "src/qrtunnel/uploads.py",
+          "line": 150,
+          "end_line": 177
+        }
+      ]
+    },
+    {
+      "id": "publish",
+      "type": "backend",
+      "label": "Batch publisher",
+      "sublabel": "No-clobber file publication",
+      "sources": [
+        {
+          "path": "src/qrtunnel/uploads.py",
+          "line": 99,
+          "end_line": 147
+        }
+      ]
+    },
+    {
+      "id": "disk",
+      "type": "database",
+      "label": "Host filesystem",
+      "sublabel": "Inputs and received files",
+      "sources": [
+        {
+          "path": "src/qrtunnel/downloads.py",
+          "line": 24,
+          "end_line": 33
+        },
+        {
+          "path": "src/qrtunnel/zip_stream.py",
+          "line": 229,
+          "end_line": 257
+        },
+        {
+          "path": "src/qrtunnel/uploads.py",
+          "line": 121,
+          "end_line": 145
+        }
+      ]
+    },
+    {
+      "id": "integrity",
+      "type": "backend",
+      "label": "Range and hash state",
+      "sublabel": "Completion and digest reuse",
+      "sources": [
+        {
+          "path": "src/qrtunnel/downloads.py",
+          "line": 93,
+          "end_line": 126
+        },
+        {
+          "path": "src/qrtunnel/utils.py",
+          "line": 53,
+          "end_line": 119
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 1391,
+          "end_line": 1417
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "request-download",
+      "from": "request",
+      "to": "download",
+      "label": "Write file span"
+    },
+    {
+      "id": "request-zip",
+      "from": "request",
+      "to": "zip",
+      "label": "Negotiate archive"
+    },
+    {
+      "id": "request-upload",
+      "from": "request",
+      "to": "upload",
+      "label": "Receive parts"
+    },
+    {
+      "id": "download-disk",
+      "from": "download",
+      "to": "disk",
+      "label": "Read descriptor"
+    },
+    {
+      "id": "zip-disk",
+      "from": "zip",
+      "to": "disk",
+      "label": "Read ZIP sources"
+    },
+    {
+      "id": "upload-publish",
+      "from": "upload",
+      "to": "publish",
+      "label": "Fully parsed batch"
+    },
+    {
+      "id": "publish-disk",
+      "from": "publish",
+      "to": "disk",
+      "label": "Hard link or rename"
+    },
+    {
+      "id": "request-integrity",
+      "from": "request",
+      "to": "integrity",
+      "label": "Track and hash"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "lifecycle",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/leomarshall/qrtunnel/docs/architecture/17-run-and-retire-listener.json",
+    "sha256": "59b288ad79384a81ffb19317aef770a99e6354878b24d8b291ff43258eaa6416",
+    "bytes": 2631
+  },
+  "artifact": {
+    "path": "/home/leomarshall/qrtunnel/docs/architecture/17-run-and-retire-listener.html",
+    "sha256": "c9fd08d6ce0c697e2179554e1976b700cdbe5cc4706b1950a4559d0032e3d0e9",
+    "bytes": 931642
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/second/17-run-and-retire-listener.finalize.json",
+    "summaryReceipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/second/17-run-and-retire-listener.finalize-summary.json",
+    "browserCheckReceipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/second/17-run-and-retire-listener.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349",
+    "count": 6
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-16T15:42:32.737Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4484,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

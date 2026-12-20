@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "69c45299-c504-4f6d-ba87-7e0ef1b6abf7",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/home/leomarshall/qrtunnel/docs/architecture/24-ci-workflow.json",
+  "output": "/home/leomarshall/qrtunnel/docs/architecture/24-ci-workflow.html",
+  "specification": {
+    "sha256": "358cbea106dbc736d1e8a723c744645ea0cd743ced3f359b68ae776b670bc61f",
+    "bytes": 3211
+  },
+  "artifact": {
+    "sha256": "0e802218a52e98f6c9cf31c04708a57bffd52e79a8fd5b2a31fb80dbeb524ec3",
+    "bytes": 935962
+  }
+}

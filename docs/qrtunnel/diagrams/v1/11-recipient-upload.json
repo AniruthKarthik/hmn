@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Recipient upload and publish",
+    "output": "docs/architecture/11-recipient-upload.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/AniruthKarthik/qrtunnel",
+      "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349"
+    },
+    "subtitle": "The browser re-enables retry after a failed request. It does not resubmit by itself.",
+    "column_fit": "spread",
+    "viewBox": [
+      975,
+      483
+    ]
+  },
+  "participants": [
+    {
+      "id": "browser",
+      "type": "frontend",
+      "label": "Recipient browser",
+      "sublabel": "Multipart XHR",
+      "sources": [
+        {
+          "path": "src/qrtunnel/ui/upload.py",
+          "line": 376,
+          "end_line": 434
+        }
+      ]
+    },
+    {
+      "id": "http",
+      "type": "backend",
+      "label": "Recipient handler",
+      "sublabel": "Recheck and frame body",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 481,
+          "end_line": 510
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 604,
+          "end_line": 613
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 627,
+          "end_line": 667
+        }
+      ]
+    },
+    {
+      "id": "parser",
+      "type": "backend",
+      "label": "Multipart ingest",
+      "sublabel": "Hash private parts",
+      "sources": [
+        {
+          "path": "src/qrtunnel/uploads.py",
+          "line": 18,
+          "end_line": 60
+        },
+        {
+          "path": "src/qrtunnel/uploads.py",
+          "line": 150,
+          "end_line": 177
+        }
+      ]
+    },
+    {
+      "id": "disk",
+      "type": "database",
+      "label": "Receive destination",
+      "sublabel": "No-clobber paths",
+      "sources": [
+        {
+          "path": "src/qrtunnel/uploads.py",
+          "line": 114,
+          "end_line": 147
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "type": "database",
+      "label": "History store",
+      "sublabel": "Transfer metadata",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 672,
+          "end_line": 682
+        },
+        {
+          "path": "src/qrtunnel/history.py",
+          "line": 95,
+          "end_line": 102
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": "message-1",
+      "from": "browser",
+      "to": "http",
+      "label": "POST /upload with cookie",
+      "y": 168,
+      "variant": "emphasis"
+    },
+    {
+      "id": "message-2",
+      "from": "http",
+      "to": "parser",
+      "label": "After auth and framing: stream body",
+      "y": 206
+    },
+    {
+      "id": "message-3",
+      "from": "parser",
+      "to": "disk",
+      "label": "Publish accepted batch",
+      "y": 244
+    },
+    {
+      "id": "message-4",
+      "from": "parser",
+      "to": "http",
+      "label": "Committed paths and SHA-256",
+      "y": 282,
+      "variant": "return"
+    },
+    {
+      "id": "message-5",
+      "from": "http",
+      "to": "history",
+      "label": "Record each received file",
+      "y": 320
+    },
+    {
+      "id": "message-6",
+      "from": "http",
+      "to": "browser",
+      "label": "200 receipt; error if ingest fails",
+      "y": 358,
+      "variant": "return"
+    }
+  ]
+}

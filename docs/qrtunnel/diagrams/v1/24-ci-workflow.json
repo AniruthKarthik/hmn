@@ -1,0 +1,157 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "GitHub Actions verification workflow",
+    "output": "docs/architecture/24-ci-workflow.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/AniruthKarthik/qrtunnel",
+      "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349"
+    },
+    "subtitle": "Jobs have independent triggers and no declared job dependencies."
+  },
+  "nodes": [
+    {
+      "id": "trigger",
+      "type": "external",
+      "label": "Master push or PR",
+      "sublabel": "GitHub Actions event",
+      "sources": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 1,
+          "end_line": 7
+        }
+      ],
+      "lane": "l0",
+      "col": 0
+    },
+    {
+      "id": "lint",
+      "type": "backend",
+      "label": "Ruff lint and format",
+      "sublabel": "Python 3.11",
+      "sources": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 13,
+          "end_line": 23
+        }
+      ],
+      "lane": "l0",
+      "col": 1
+    },
+    {
+      "id": "test",
+      "type": "backend",
+      "label": "Run pytest",
+      "sublabel": "OS and Python matrix",
+      "sources": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 25,
+          "end_line": 45
+        }
+      ],
+      "lane": "l1",
+      "col": 1
+    },
+    {
+      "id": "build",
+      "type": "backend",
+      "label": "Build distributions",
+      "sublabel": "uv build + Twine",
+      "sources": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 47,
+          "end_line": 60
+        }
+      ],
+      "lane": "l2",
+      "col": 1
+    },
+    {
+      "id": "smoke",
+      "type": "backend",
+      "label": "Install and smoke",
+      "sublabel": "Wheel and sdist separately",
+      "sources": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 61,
+          "end_line": 78
+        }
+      ],
+      "lane": "l2",
+      "col": 2
+    },
+    {
+      "id": "browser",
+      "type": "backend",
+      "label": "Chromium smoke",
+      "sublabel": "Installed Python 3.14 build",
+      "sources": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 80,
+          "end_line": 94
+        }
+      ],
+      "lane": "l3",
+      "col": 1
+    }
+  ],
+  "edges": [
+    {
+      "id": "trigger-lint",
+      "from": "trigger",
+      "to": "lint",
+      "label": "Lint job"
+    },
+    {
+      "id": "trigger-test",
+      "from": "trigger",
+      "to": "test",
+      "label": "Test job"
+    },
+    {
+      "id": "trigger-build",
+      "from": "trigger",
+      "to": "build",
+      "label": "Distribution job"
+    },
+    {
+      "id": "build-smoke",
+      "from": "build",
+      "to": "smoke",
+      "label": "Verify packages"
+    },
+    {
+      "id": "trigger-browser",
+      "from": "trigger",
+      "to": "browser",
+      "label": "Browser job"
+    }
+  ],
+  "lanes": [
+    {
+      "id": "l0",
+      "label": "Lint"
+    },
+    {
+      "id": "l1",
+      "label": "Test matrix"
+    },
+    {
+      "id": "l2",
+      "label": "Distribution"
+    },
+    {
+      "id": "l3",
+      "label": "Browser smoke"
+    }
+  ]
+}

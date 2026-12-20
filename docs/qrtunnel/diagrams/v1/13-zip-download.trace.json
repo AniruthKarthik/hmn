@@ -1,0 +1,158 @@
+[
+  {
+    "element": "browser",
+    "claim": "Recipient browser \u2014 Batch or directory selection",
+    "sources": [
+      {
+        "path": "src/qrtunnel/ui/download.py",
+        "line": 13,
+        "end_line": 39
+      },
+      {
+        "path": "src/qrtunnel/ui/download.py",
+        "line": 351,
+        "end_line": 369
+      }
+    ]
+  },
+  {
+    "element": "http",
+    "claim": "Recipient handler \u2014 Build manifest before headers",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1233,
+        "end_line": 1278
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1280,
+        "end_line": 1334
+      }
+    ]
+  },
+  {
+    "element": "zip",
+    "claim": "ZIP engine \u2014 Stored entries and CRC-32",
+    "sources": [
+      {
+        "path": "src/qrtunnel/zip_stream.py",
+        "line": 128,
+        "end_line": 146
+      },
+      {
+        "path": "src/qrtunnel/zip_stream.py",
+        "line": 207,
+        "end_line": 294
+      }
+    ]
+  },
+  {
+    "element": "disk",
+    "claim": "Shared files \u2014 Descriptor identity checks",
+    "sources": [
+      {
+        "path": "src/qrtunnel/zip_stream.py",
+        "line": 73,
+        "end_line": 125
+      },
+      {
+        "path": "src/qrtunnel/zip_stream.py",
+        "line": 229,
+        "end_line": 257
+      }
+    ]
+  },
+  {
+    "element": "message-1",
+    "claim": "browser \u2192 http. GET indexed folder or ZIP route",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1280,
+        "end_line": 1334
+      }
+    ]
+  },
+  {
+    "element": "message-2",
+    "claim": "http \u2192 zip. Enumerate and size archive",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1233,
+        "end_line": 1242
+      },
+      {
+        "path": "src/qrtunnel/zip_stream.py",
+        "line": 73,
+        "end_line": 146
+      }
+    ]
+  },
+  {
+    "element": "message-3",
+    "claim": "http \u2192 browser. 200 and exact Content-Length",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1239,
+        "end_line": 1246
+      }
+    ]
+  },
+  {
+    "element": "message-4",
+    "claim": "http \u2192 zip. Stream verified manifest",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1248,
+        "end_line": 1258
+      }
+    ]
+  },
+  {
+    "element": "message-5",
+    "claim": "zip \u2192 disk. Open and verify each source",
+    "sources": [
+      {
+        "path": "src/qrtunnel/zip_stream.py",
+        "line": 229,
+        "end_line": 257
+      }
+    ]
+  },
+  {
+    "element": "message-6",
+    "claim": "zip \u2192 browser. Stored bytes, CRCs and index",
+    "sources": [
+      {
+        "path": "src/qrtunnel/zip_stream.py",
+        "line": 220,
+        "end_line": 227
+      },
+      {
+        "path": "src/qrtunnel/zip_stream.py",
+        "line": 259,
+        "end_line": 294
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1255,
+        "end_line": 1258
+      }
+    ]
+  },
+  {
+    "element": "message-7",
+    "claim": "http \u2192 browser. Close socket on late I/O failure",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 1259,
+        "end_line": 1270
+      }
+    ]
+  }
+]

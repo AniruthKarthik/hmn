@@ -1,0 +1,110 @@
+[
+  {
+    "element": "idle",
+    "claim": "Idle \u2014 Listeners may already be bound",
+    "sources": [
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 370,
+        "end_line": 404
+      },
+      {
+        "path": "src/qrtunnel/app.py",
+        "line": 473,
+        "end_line": 496
+      }
+    ]
+  },
+  {
+    "element": "active",
+    "claim": "Active share \u2014 Waiting for recipient work",
+    "sources": [
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 406,
+        "end_line": 437
+      }
+    ]
+  },
+  {
+    "element": "closed",
+    "claim": "Stopped \u2014 Auth revoked and close broadcast",
+    "sources": [
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 504,
+        "end_line": 524
+      }
+    ]
+  },
+  {
+    "element": "disposed",
+    "claim": "Resources released \u2014 Managed session cleanup",
+    "sources": [
+      {
+        "path": "src/qrtunnel/app.py",
+        "line": 46,
+        "end_line": 59
+      },
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 340,
+        "end_line": 368
+      }
+    ]
+  },
+  {
+    "element": "idle-active",
+    "claim": "Publish share",
+    "sources": [
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 406,
+        "end_line": 437
+      }
+    ]
+  },
+  {
+    "element": "active-closed",
+    "claim": "Stop or watchdog expiry",
+    "sources": [
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 504,
+        "end_line": 521
+      },
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 584,
+        "end_line": 603
+      }
+    ]
+  },
+  {
+    "element": "idle-closed",
+    "claim": "Terminal stop / expiry",
+    "sources": [
+      {
+        "path": "src/qrtunnel/app.py",
+        "line": 62,
+        "end_line": 80
+      },
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 504,
+        "end_line": 521
+      }
+    ]
+  },
+  {
+    "element": "closed-disposed",
+    "claim": "Stop listeners and tunnel",
+    "sources": [
+      {
+        "path": "src/qrtunnel/sync.py",
+        "line": 340,
+        "end_line": 368
+      }
+    ]
+  }
+]

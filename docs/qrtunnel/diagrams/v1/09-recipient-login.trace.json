@@ -1,0 +1,138 @@
+[
+  {
+    "element": "browser",
+    "claim": "Recipient browser \u2014 Login form",
+    "sources": [
+      {
+        "path": "src/qrtunnel/ui/login.py",
+        "line": 149,
+        "end_line": 164
+      }
+    ]
+  },
+  {
+    "element": "http",
+    "claim": "Recipient handler \u2014 Body framing and cookie",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 318,
+        "end_line": 369
+      }
+    ]
+  },
+  {
+    "element": "auth",
+    "claim": "RecipientAuth \u2014 Rate limits and token lifetime",
+    "sources": [
+      {
+        "path": "src/qrtunnel/auth.py",
+        "line": 22,
+        "end_line": 72
+      }
+    ]
+  },
+  {
+    "element": "Context: initial request",
+    "claim": "browser \u2192 http. GET / without cookie",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 553,
+        "end_line": 559
+      }
+    ]
+  },
+  {
+    "element": "Context: rendered form",
+    "claim": "http \u2192 browser. 200 PIN form",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 375,
+        "end_line": 390
+      }
+    ]
+  },
+  {
+    "element": "message-3",
+    "claim": "browser \u2192 http. POST /login with PIN",
+    "sources": [
+      {
+        "path": "src/qrtunnel/ui/login.py",
+        "line": 157,
+        "end_line": 161
+      }
+    ]
+  },
+  {
+    "element": "message-4",
+    "claim": "http \u2192 auth. Check PIN and socket peer",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 331,
+        "end_line": 350
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 393,
+        "end_line": 395
+      }
+    ]
+  },
+  {
+    "element": "message-5",
+    "claim": "auth \u2192 http. 303 or 403 / 429 / 503",
+    "sources": [
+      {
+        "path": "src/qrtunnel/auth.py",
+        "line": 35,
+        "end_line": 66
+      }
+    ]
+  },
+  {
+    "element": "message-6",
+    "claim": "http \u2192 browser. On success: cookie and redirect",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 353,
+        "end_line": 369
+      }
+    ]
+  },
+  {
+    "element": "message-7",
+    "claim": "browser \u2192 http. GET / with cookie",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 318,
+        "end_line": 329
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 553,
+        "end_line": 568
+      }
+    ]
+  },
+  {
+    "element": "message-8",
+    "claim": "http \u2192 auth. Check token expiry",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 327,
+        "end_line": 329
+      },
+      {
+        "path": "src/qrtunnel/auth.py",
+        "line": 68,
+        "end_line": 72
+      }
+    ]
+  }
+]

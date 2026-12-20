@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "90036ab6-0c37-45dd-b906-a4fd0a65dd11",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/leomarshall/qrtunnel/diagrams/qrtunnel/simple/history-io.json",
+  "output": "/home/leomarshall/qrtunnel/diagrams/qrtunnel/simple/history-io.html",
+  "specification": {
+    "sha256": "7d3b3bed7ce242bb489310c62bd6367c11cd5c8163c77f42369dc0536b3fcfed",
+    "bytes": 2564
+  },
+  "artifact": {
+    "sha256": "4401e7616d0973ae9d8f823037fb432da0f11997e2279987a8e835b1e17d0678",
+    "bytes": 938048
+  }
+}

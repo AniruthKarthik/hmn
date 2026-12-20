@@ -1,0 +1,100 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Recipient upload UI lifecycle",
+    "output": "docs/architecture/37-browser-upload-lifecycle.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/AniruthKarthik/qrtunnel",
+      "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349"
+    },
+    "subtitle": "Retry requires another user action. Upload progress measures browser-side request bytes."
+  },
+  "states": [
+    {
+      "id": "selected",
+      "type": "start",
+      "label": "Files selected",
+      "sublabel": "Button enabled",
+      "sources": [
+        {
+          "path": "src/qrtunnel/ui/upload.py",
+          "line": 325,
+          "end_line": 355
+        }
+      ]
+    },
+    {
+      "id": "sending",
+      "type": "active",
+      "label": "Uploading",
+      "sublabel": "Progress and submit disabled",
+      "sources": [
+        {
+          "path": "src/qrtunnel/ui/upload.py",
+          "line": 376,
+          "end_line": 409
+        }
+      ]
+    },
+    {
+      "id": "receipt",
+      "type": "success",
+      "label": "Receipt rendered",
+      "sublabel": "HTTP 200 replaces the page",
+      "sources": [
+        {
+          "path": "src/qrtunnel/ui/upload.py",
+          "line": 420,
+          "end_line": 425
+        }
+      ]
+    },
+    {
+      "id": "retry",
+      "type": "failure",
+      "label": "Retry available",
+      "sublabel": "Request failed or aborted",
+      "sources": [
+        {
+          "path": "src/qrtunnel/ui/upload.py",
+          "line": 411,
+          "end_line": 432
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "selected-sending",
+      "from": "selected",
+      "to": "sending",
+      "label": "Submit files"
+    },
+    {
+      "id": "sending-receipt",
+      "from": "sending",
+      "to": "receipt",
+      "label": "HTTP 200"
+    },
+    {
+      "id": "sending-retry",
+      "from": "sending",
+      "to": "retry",
+      "label": "Failure or abort"
+    },
+    {
+      "id": "retry-sending",
+      "from": "retry",
+      "to": "sending",
+      "label": "User resubmits"
+    }
+  ],
+  "mainPath": [
+    "selected",
+    "sending",
+    "receipt"
+  ]
+}

@@ -1,0 +1,178 @@
+[
+  {
+    "element": "browser",
+    "claim": "Recipient browser \u2014 Multipart XHR",
+    "sources": [
+      {
+        "path": "src/qrtunnel/ui/upload.py",
+        "line": 376,
+        "end_line": 434
+      }
+    ]
+  },
+  {
+    "element": "http",
+    "claim": "Recipient handler \u2014 Recheck and frame body",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 481,
+        "end_line": 510
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 604,
+        "end_line": 613
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 627,
+        "end_line": 667
+      }
+    ]
+  },
+  {
+    "element": "parser",
+    "claim": "Multipart ingest \u2014 Hash private parts",
+    "sources": [
+      {
+        "path": "src/qrtunnel/uploads.py",
+        "line": 18,
+        "end_line": 60
+      },
+      {
+        "path": "src/qrtunnel/uploads.py",
+        "line": 150,
+        "end_line": 177
+      }
+    ]
+  },
+  {
+    "element": "disk",
+    "claim": "Receive destination \u2014 No-clobber paths",
+    "sources": [
+      {
+        "path": "src/qrtunnel/uploads.py",
+        "line": 114,
+        "end_line": 147
+      }
+    ]
+  },
+  {
+    "element": "history",
+    "claim": "History store \u2014 Transfer metadata",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 672,
+        "end_line": 682
+      },
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 95,
+        "end_line": 102
+      }
+    ]
+  },
+  {
+    "element": "message-1",
+    "claim": "browser \u2192 http. POST /upload with cookie",
+    "sources": [
+      {
+        "path": "src/qrtunnel/ui/upload.py",
+        "line": 376,
+        "end_line": 434
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 604,
+        "end_line": 613
+      }
+    ]
+  },
+  {
+    "element": "message-2",
+    "claim": "http \u2192 parser. After auth and framing: stream body",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 481,
+        "end_line": 510
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 627,
+        "end_line": 628
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 659,
+        "end_line": 667
+      },
+      {
+        "path": "src/qrtunnel/uploads.py",
+        "line": 150,
+        "end_line": 177
+      }
+    ]
+  },
+  {
+    "element": "message-3",
+    "claim": "parser \u2192 disk. Publish accepted batch",
+    "sources": [
+      {
+        "path": "src/qrtunnel/uploads.py",
+        "line": 114,
+        "end_line": 147
+      },
+      {
+        "path": "src/qrtunnel/uploads.py",
+        "line": 169,
+        "end_line": 173
+      }
+    ]
+  },
+  {
+    "element": "message-4",
+    "claim": "parser \u2192 http. Committed paths and SHA-256",
+    "sources": [
+      {
+        "path": "src/qrtunnel/uploads.py",
+        "line": 135,
+        "end_line": 147
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 672,
+        "end_line": 676
+      }
+    ]
+  },
+  {
+    "element": "message-5",
+    "claim": "http \u2192 history. Record each received file",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 672,
+        "end_line": 682
+      }
+    ]
+  },
+  {
+    "element": "message-6",
+    "claim": "http \u2192 browser. 200 receipt; error if ingest fails",
+    "sources": [
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 630,
+        "end_line": 645
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 668,
+        "end_line": 693
+      }
+    ]
+  }
+]

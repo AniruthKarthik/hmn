@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "c3960d0f-3064-4c3b-9489-27e2bc86aa03",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "/home/leomarshall/qrtunnel/docs/architecture/29-terminal-picker-lifecycle.json",
+  "output": "/home/leomarshall/qrtunnel/docs/architecture/29-terminal-picker-lifecycle.html",
+  "specification": {
+    "sha256": "0a322c909b6c05acb4e3d2c76fcfe61fa933bd961f71f4bbab3463011117d303",
+    "bytes": 3507
+  },
+  "artifact": {
+    "sha256": "27c9f0a531417772782431b424d3bfafe054c05d2d3d62a9949cfb652950706d",
+    "bytes": 937156
+  }
+}

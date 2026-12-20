@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "f935a699-03d1-402d-9824-129819f70802",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "/home/leomarshall/qrtunnel/docs/architecture/18-staged-file-lifecycle.json",
+  "output": "/home/leomarshall/qrtunnel/docs/architecture/18-staged-file-lifecycle.html",
+  "specification": {
+    "sha256": "9a2f2b8a268541edef69d6cd03a25b1beee8e464cdaa61df0a3c8436a7223fae",
+    "bytes": 2646
+  },
+  "artifact": {
+    "sha256": "9a331958f1ba51dd2390668c348896ced8055191cd2897d236fd97f1b2340d3e",
+    "bytes": 931683
+  }
+}

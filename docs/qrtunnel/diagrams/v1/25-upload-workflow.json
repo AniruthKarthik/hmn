@@ -1,0 +1,182 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Multipart validation and publication",
+    "output": "docs/architecture/25-upload-workflow.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/AniruthKarthik/qrtunnel",
+      "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349"
+    },
+    "subtitle": "Recipient upload uses the same parser as host browser staging."
+  },
+  "nodes": [
+    {
+      "id": "frame",
+      "type": "security",
+      "label": "Validate framing",
+      "sublabel": "Content-Length and boundary",
+      "sources": [
+        {
+          "path": "src/qrtunnel/streams.py",
+          "line": 12,
+          "end_line": 28
+        },
+        {
+          "path": "src/qrtunnel/uploads.py",
+          "line": 88,
+          "end_line": 96
+        }
+      ],
+      "lane": "l0",
+      "col": 0
+    },
+    {
+      "id": "parts",
+      "type": "backend",
+      "label": "Read and hash parts",
+      "sublabel": "Private temporary directory",
+      "sources": [
+        {
+          "path": "src/qrtunnel/uploads.py",
+          "line": 32,
+          "end_line": 60
+        },
+        {
+          "path": "src/qrtunnel/uploads.py",
+          "line": 150,
+          "end_line": 168
+        }
+      ],
+      "lane": "l0",
+      "col": 1
+    },
+    {
+      "id": "check",
+      "type": "security",
+      "label": "Validate full form",
+      "sublabel": "Closing boundary and files",
+      "sources": [
+        {
+          "path": "src/qrtunnel/uploads.py",
+          "line": 169,
+          "end_line": 175
+        }
+      ],
+      "lane": "l0",
+      "col": 2
+    },
+    {
+      "id": "publish",
+      "type": "backend",
+      "label": "Publish batch",
+      "sublabel": "Normalize and avoid clobber",
+      "sources": [
+        {
+          "path": "src/qrtunnel/uploads.py",
+          "line": 99,
+          "end_line": 135
+        }
+      ],
+      "lane": "l0",
+      "col": 3
+    },
+    {
+      "id": "done",
+      "type": "backend",
+      "label": "Update progress",
+      "sublabel": "Files and best-effort history",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 672,
+          "end_line": 693
+        }
+      ],
+      "lane": "l0",
+      "col": 4
+    },
+    {
+      "id": "abort",
+      "type": "backend",
+      "label": "Discard / roll back",
+      "sublabel": "Error and temporary cleanup",
+      "sources": [
+        {
+          "path": "src/qrtunnel/uploads.py",
+          "line": 136,
+          "end_line": 146
+        },
+        {
+          "path": "src/qrtunnel/uploads.py",
+          "line": 174,
+          "end_line": 177
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 630,
+          "end_line": 645
+        }
+      ],
+      "lane": "l1",
+      "col": 3
+    }
+  ],
+  "edges": [
+    {
+      "id": "frame-parts",
+      "from": "frame",
+      "to": "parts",
+      "label": "Valid framing"
+    },
+    {
+      "id": "parts-check",
+      "from": "parts",
+      "to": "check",
+      "label": "Read declared bytes"
+    },
+    {
+      "id": "check-publish",
+      "from": "check",
+      "to": "publish",
+      "label": "Complete form"
+    },
+    {
+      "id": "publish-done",
+      "from": "publish",
+      "to": "done",
+      "label": "Commit succeeds"
+    },
+    {
+      "id": "check-abort",
+      "from": "check",
+      "to": "abort",
+      "label": "Invalid form"
+    },
+    {
+      "id": "publish-abort",
+      "from": "publish",
+      "to": "abort",
+      "label": "I/O failure"
+    }
+  ],
+  "lanes": [
+    {
+      "id": "l0",
+      "label": "Publish path"
+    },
+    {
+      "id": "l1",
+      "label": "Failure path"
+    }
+  ],
+  "mainPath": [
+    "frame",
+    "parts",
+    "check",
+    "publish",
+    "done"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "fe449a5d-83e4-4a9b-890e-410ad8637143",
+  "status": "current",
+  "command": "deliver",
+  "type": "timeline",
+  "input": "/home/leomarshall/qrtunnel/docs/architecture/32-git-timeline.json",
+  "output": "/home/leomarshall/qrtunnel/docs/architecture/32-git-timeline.html",
+  "specification": {
+    "sha256": "401397de7fe54df5cbb132df1a63f32f472ba4bd54606c3751de7fd450da5a13",
+    "bytes": 3292
+  },
+  "artifact": {
+    "sha256": "ef7eff72dd6d4ae3d0b1b0372404e223a5ca22b6c30f6389f4b0ce381963e7bf",
+    "bytes": 939487
+  }
+}

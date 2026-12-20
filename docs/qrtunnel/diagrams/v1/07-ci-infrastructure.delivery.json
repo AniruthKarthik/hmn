@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "702d4ce0-dd83-42ad-91d9-cf6acc942e2a",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/leomarshall/qrtunnel/docs/architecture/07-ci-infrastructure.json",
+  "output": "/home/leomarshall/qrtunnel/docs/architecture/07-ci-infrastructure.html",
+  "specification": {
+    "sha256": "97b601a73b67178e6fb050aae554e78839e71467049f7933bbf5fda5740cb857",
+    "bytes": 2823
+  },
+  "artifact": {
+    "sha256": "40e668b0d48c3b0306898d7d694e399df325389159d522a2bc433c7898e7cc69",
+    "bytes": 942565
+  }
+}

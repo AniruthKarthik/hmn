@@ -1,0 +1,415 @@
+{
+  "exports": {
+    "01-system-architecture": [
+      "01-system-architecture-light.svg",
+      "01-system-architecture-light.png",
+      "01-system-architecture-light.webp",
+      "01-system-architecture-light.pdf",
+      "01-system-architecture-dark.svg",
+      "01-system-architecture-dark.png",
+      "01-system-architecture-dark.webp",
+      "01-system-architecture-dark.pdf"
+    ],
+    "02-host-control": [
+      "02-host-control-light.svg",
+      "02-host-control-light.png",
+      "02-host-control-light.webp",
+      "02-host-control-light.pdf",
+      "02-host-control-dark.svg",
+      "02-host-control-dark.png",
+      "02-host-control-dark.webp",
+      "02-host-control-dark.pdf"
+    ],
+    "03-recipient-http": [
+      "03-recipient-http-light.svg",
+      "03-recipient-http-light.png",
+      "03-recipient-http-light.webp",
+      "03-recipient-http-light.pdf",
+      "03-recipient-http-dark.svg",
+      "03-recipient-http-dark.png",
+      "03-recipient-http-dark.webp",
+      "03-recipient-http-dark.pdf"
+    ],
+    "04-file-engine": [
+      "04-file-engine-light.svg",
+      "04-file-engine-light.png",
+      "04-file-engine-light.webp",
+      "04-file-engine-light.pdf",
+      "04-file-engine-dark.svg",
+      "04-file-engine-dark.png",
+      "04-file-engine-dark.webp",
+      "04-file-engine-dark.pdf"
+    ],
+    "05-connectivity": [
+      "05-connectivity-light.svg",
+      "05-connectivity-light.png",
+      "05-connectivity-light.webp",
+      "05-connectivity-light.pdf",
+      "05-connectivity-dark.svg",
+      "05-connectivity-dark.png",
+      "05-connectivity-dark.webp",
+      "05-connectivity-dark.pdf"
+    ],
+    "06-local-persistence": [
+      "06-local-persistence-light.svg",
+      "06-local-persistence-light.png",
+      "06-local-persistence-light.webp",
+      "06-local-persistence-light.pdf",
+      "06-local-persistence-dark.svg",
+      "06-local-persistence-dark.png",
+      "06-local-persistence-dark.webp",
+      "06-local-persistence-dark.pdf"
+    ],
+    "07-ci-infrastructure": [
+      "07-ci-infrastructure-light.svg",
+      "07-ci-infrastructure-light.png",
+      "07-ci-infrastructure-light.webp",
+      "07-ci-infrastructure-light.pdf",
+      "07-ci-infrastructure-dark.svg",
+      "07-ci-infrastructure-dark.png",
+      "07-ci-infrastructure-dark.webp",
+      "07-ci-infrastructure-dark.pdf"
+    ],
+    "08-transfer-dataflow": [
+      "08-transfer-dataflow-light.svg",
+      "08-transfer-dataflow-light.png",
+      "08-transfer-dataflow-light.webp",
+      "08-transfer-dataflow-light.pdf",
+      "08-transfer-dataflow-dark.svg",
+      "08-transfer-dataflow-dark.png",
+      "08-transfer-dataflow-dark.webp",
+      "08-transfer-dataflow-dark.pdf"
+    ],
+    "09-recipient-login-route": {
+      "source": "browser",
+      "target": "auth",
+      "nodes": [
+        "browser",
+        "http",
+        "auth"
+      ],
+      "hops": 2,
+      "journey": -1,
+      "playing": false
+    },
+    "09-recipient-login": [
+      "09-recipient-login-light.svg",
+      "09-recipient-login-light.png",
+      "09-recipient-login-light.webp",
+      "09-recipient-login-route-share-card.png",
+      "09-recipient-login-light.pdf",
+      "09-recipient-login-dark.svg",
+      "09-recipient-login-dark.png",
+      "09-recipient-login-dark.webp",
+      "09-recipient-login-dark.pdf"
+    ],
+    "10-recipient-download-route": {
+      "source": "browser",
+      "target": "io",
+      "nodes": [
+        "browser",
+        "http",
+        "io"
+      ],
+      "hops": 2,
+      "journey": -1,
+      "playing": false
+    },
+    "10-recipient-download": [
+      "10-recipient-download-light.svg",
+      "10-recipient-download-light.png",
+      "10-recipient-download-light.webp",
+      "10-recipient-download-route-share-card.png",
+      "10-recipient-download-light.pdf",
+      "10-recipient-download-dark.svg",
+      "10-recipient-download-dark.png",
+      "10-recipient-download-dark.webp",
+      "10-recipient-download-dark.pdf"
+    ],
+    "11-recipient-upload-route": {
+      "source": "browser",
+      "target": "disk",
+      "nodes": [
+        "browser",
+        "http",
+        "parser",
+        "disk"
+      ],
+      "hops": 3,
+      "journey": -1,
+      "playing": false
+    },
+    "11-recipient-upload": [
+      "11-recipient-upload-light.svg",
+      "11-recipient-upload-light.png",
+      "11-recipient-upload-light.webp",
+      "11-recipient-upload-route-share-card.png",
+      "11-recipient-upload-light.pdf",
+      "11-recipient-upload-dark.svg",
+      "11-recipient-upload-dark.png",
+      "11-recipient-upload-dark.webp",
+      "11-recipient-upload-dark.pdf"
+    ],
+    "12-checksum-cache": [
+      "12-checksum-cache-light.svg",
+      "12-checksum-cache-light.png",
+      "12-checksum-cache-light.webp",
+      "12-checksum-cache-light.pdf",
+      "12-checksum-cache-dark.svg",
+      "12-checksum-cache-dark.png",
+      "12-checksum-cache-dark.webp",
+      "12-checksum-cache-dark.pdf"
+    ],
+    "13-zip-download": [
+      "13-zip-download-light.svg",
+      "13-zip-download-light.png",
+      "13-zip-download-light.webp",
+      "13-zip-download-light.pdf",
+      "13-zip-download-dark.svg",
+      "13-zip-download-dark.png",
+      "13-zip-download-dark.webp",
+      "13-zip-download-dark.pdf"
+    ],
+    "14-provider-retry": [
+      "14-provider-retry-light.svg",
+      "14-provider-retry-light.png",
+      "14-provider-retry-light.webp",
+      "14-provider-retry-light.pdf",
+      "14-provider-retry-dark.svg",
+      "14-provider-retry-dark.png",
+      "14-provider-retry-dark.webp",
+      "14-provider-retry-dark.pdf"
+    ],
+    "15-session-lifecycle": [
+      "15-session-lifecycle-light.svg",
+      "15-session-lifecycle-light.png",
+      "15-session-lifecycle-light.webp",
+      "15-session-lifecycle-light.pdf",
+      "15-session-lifecycle-dark.svg",
+      "15-session-lifecycle-dark.png",
+      "15-session-lifecycle-dark.webp",
+      "15-session-lifecycle-dark.pdf"
+    ],
+    "16-transfer-progress": [
+      "16-transfer-progress-light.svg",
+      "16-transfer-progress-light.png",
+      "16-transfer-progress-light.webp",
+      "16-transfer-progress-light.pdf",
+      "16-transfer-progress-dark.svg",
+      "16-transfer-progress-dark.png",
+      "16-transfer-progress-dark.webp",
+      "16-transfer-progress-dark.pdf"
+    ],
+    "17-run-and-retire-listener": [
+      "17-run-and-retire-listener-light.svg",
+      "17-run-and-retire-listener-light.png",
+      "17-run-and-retire-listener-light.webp",
+      "17-run-and-retire-listener-light.pdf",
+      "17-run-and-retire-listener-dark.svg",
+      "17-run-and-retire-listener-dark.png",
+      "17-run-and-retire-listener-dark.webp",
+      "17-run-and-retire-listener-dark.pdf"
+    ],
+    "18-staged-file-lifecycle": [
+      "18-staged-file-lifecycle-light.svg",
+      "18-staged-file-lifecycle-light.png",
+      "18-staged-file-lifecycle-light.webp",
+      "18-staged-file-lifecycle-light.pdf",
+      "18-staged-file-lifecycle-dark.svg",
+      "18-staged-file-lifecycle-dark.png",
+      "18-staged-file-lifecycle-dark.webp",
+      "18-staged-file-lifecycle-dark.pdf"
+    ],
+    "19-recipient-credential-lifecycle": [
+      "19-recipient-credential-lifecycle-light.svg",
+      "19-recipient-credential-lifecycle-light.png",
+      "19-recipient-credential-lifecycle-light.webp",
+      "19-recipient-credential-lifecycle-light.pdf",
+      "19-recipient-credential-lifecycle-dark.svg",
+      "19-recipient-credential-lifecycle-dark.png",
+      "19-recipient-credential-lifecycle-dark.webp",
+      "19-recipient-credential-lifecycle-dark.pdf"
+    ],
+    "20-history-erd": [
+      "20-history-erd-light.svg",
+      "20-history-erd-light.png",
+      "20-history-erd-light.webp",
+      "20-history-erd-light.pdf",
+      "20-history-erd-dark.svg",
+      "20-history-erd-dark.png",
+      "20-history-erd-dark.webp",
+      "20-history-erd-dark.pdf"
+    ],
+    "21-session-classes": [
+      "21-session-classes-light.svg",
+      "21-session-classes-light.png",
+      "21-session-classes-light.webp",
+      "21-session-classes-light.pdf",
+      "21-session-classes-dark.svg",
+      "21-session-classes-dark.png",
+      "21-session-classes-dark.webp",
+      "21-session-classes-dark.pdf"
+    ],
+    "22-tunnel-classes": [
+      "22-tunnel-classes-light.svg",
+      "22-tunnel-classes-light.png",
+      "22-tunnel-classes-light.webp",
+      "22-tunnel-classes-light.pdf",
+      "22-tunnel-classes-dark.svg",
+      "22-tunnel-classes-dark.png",
+      "22-tunnel-classes-dark.webp",
+      "22-tunnel-classes-dark.pdf"
+    ],
+    "23-http-and-storage-classes": [
+      "23-http-and-storage-classes-light.svg",
+      "23-http-and-storage-classes-light.png",
+      "23-http-and-storage-classes-light.webp",
+      "23-http-and-storage-classes-light.pdf",
+      "23-http-and-storage-classes-dark.svg",
+      "23-http-and-storage-classes-dark.png",
+      "23-http-and-storage-classes-dark.webp",
+      "23-http-and-storage-classes-dark.pdf"
+    ],
+    "24-ci-workflow": [
+      "24-ci-workflow-light.svg",
+      "24-ci-workflow-light.png",
+      "24-ci-workflow-light.webp",
+      "24-ci-workflow-light.pdf",
+      "24-ci-workflow-dark.svg",
+      "24-ci-workflow-dark.png",
+      "24-ci-workflow-dark.webp",
+      "24-ci-workflow-dark.pdf"
+    ],
+    "25-upload-workflow": [
+      "25-upload-workflow-light.svg",
+      "25-upload-workflow-light.png",
+      "25-upload-workflow-light.webp",
+      "25-upload-workflow-light.pdf",
+      "25-upload-workflow-dark.svg",
+      "25-upload-workflow-dark.png",
+      "25-upload-workflow-dark.webp",
+      "25-upload-workflow-dark.pdf"
+    ],
+    "26-maintenance-workflow": [
+      "26-maintenance-workflow-light.svg",
+      "26-maintenance-workflow-light.png",
+      "26-maintenance-workflow-light.webp",
+      "26-maintenance-workflow-light.pdf",
+      "26-maintenance-workflow-dark.svg",
+      "26-maintenance-workflow-dark.png",
+      "26-maintenance-workflow-dark.webp",
+      "26-maintenance-workflow-dark.pdf"
+    ],
+    "27-tunnel-lifecycle": [
+      "27-tunnel-lifecycle-light.svg",
+      "27-tunnel-lifecycle-light.png",
+      "27-tunnel-lifecycle-light.webp",
+      "27-tunnel-lifecycle-light.pdf",
+      "27-tunnel-lifecycle-dark.svg",
+      "27-tunnel-lifecycle-dark.png",
+      "27-tunnel-lifecycle-dark.webp",
+      "27-tunnel-lifecycle-dark.pdf"
+    ],
+    "28-history-lifecycle": [
+      "28-history-lifecycle-light.svg",
+      "28-history-lifecycle-light.png",
+      "28-history-lifecycle-light.webp",
+      "28-history-lifecycle-light.pdf",
+      "28-history-lifecycle-dark.svg",
+      "28-history-lifecycle-dark.png",
+      "28-history-lifecycle-dark.webp",
+      "28-history-lifecycle-dark.pdf"
+    ],
+    "29-terminal-picker-lifecycle": [
+      "29-terminal-picker-lifecycle-light.svg",
+      "29-terminal-picker-lifecycle-light.png",
+      "29-terminal-picker-lifecycle-light.webp",
+      "29-terminal-picker-lifecycle-light.pdf",
+      "29-terminal-picker-lifecycle-dark.svg",
+      "29-terminal-picker-lifecycle-dark.png",
+      "29-terminal-picker-lifecycle-dark.webp",
+      "29-terminal-picker-lifecycle-dark.pdf"
+    ],
+    "30-repository-tree": [
+      "30-repository-tree-light.svg",
+      "30-repository-tree-light.png",
+      "30-repository-tree-light.webp",
+      "30-repository-tree-light.pdf",
+      "30-repository-tree-dark.svg",
+      "30-repository-tree-dark.png",
+      "30-repository-tree-dark.webp",
+      "30-repository-tree-dark.pdf"
+    ],
+    "31-python-module-tree": [
+      "31-python-module-tree-light.svg",
+      "31-python-module-tree-light.png",
+      "31-python-module-tree-light.webp",
+      "31-python-module-tree-light.pdf",
+      "31-python-module-tree-dark.svg",
+      "31-python-module-tree-dark.png",
+      "31-python-module-tree-dark.webp",
+      "31-python-module-tree-dark.pdf"
+    ],
+    "32-git-timeline": [
+      "32-git-timeline-light.svg",
+      "32-git-timeline-light.png",
+      "32-git-timeline-light.webp",
+      "32-git-timeline-light.pdf",
+      "32-git-timeline-dark.svg",
+      "32-git-timeline-dark.png",
+      "32-git-timeline-dark.webp",
+      "32-git-timeline-dark.pdf"
+    ],
+    "34-range-coverage-lifecycle": [
+      "34-range-coverage-lifecycle-light.svg",
+      "34-range-coverage-lifecycle-light.png",
+      "34-range-coverage-lifecycle-light.webp",
+      "34-range-coverage-lifecycle-light.pdf",
+      "34-range-coverage-lifecycle-dark.svg",
+      "34-range-coverage-lifecycle-dark.png",
+      "34-range-coverage-lifecycle-dark.webp",
+      "34-range-coverage-lifecycle-dark.pdf"
+    ],
+    "35-checksum-lifecycle": [
+      "35-checksum-lifecycle-light.svg",
+      "35-checksum-lifecycle-light.png",
+      "35-checksum-lifecycle-light.webp",
+      "35-checksum-lifecycle-light.pdf",
+      "35-checksum-lifecycle-dark.svg",
+      "35-checksum-lifecycle-dark.png",
+      "35-checksum-lifecycle-dark.webp",
+      "35-checksum-lifecycle-dark.pdf"
+    ],
+    "36-sse-subscription-lifecycle": [
+      "36-sse-subscription-lifecycle-light.svg",
+      "36-sse-subscription-lifecycle-light.png",
+      "36-sse-subscription-lifecycle-light.webp",
+      "36-sse-subscription-lifecycle-light.pdf",
+      "36-sse-subscription-lifecycle-dark.svg",
+      "36-sse-subscription-lifecycle-dark.png",
+      "36-sse-subscription-lifecycle-dark.webp",
+      "36-sse-subscription-lifecycle-dark.pdf"
+    ],
+    "37-browser-upload-lifecycle": [
+      "37-browser-upload-lifecycle-light.svg",
+      "37-browser-upload-lifecycle-light.png",
+      "37-browser-upload-lifecycle-light.webp",
+      "37-browser-upload-lifecycle-light.pdf",
+      "37-browser-upload-lifecycle-dark.svg",
+      "37-browser-upload-lifecycle-dark.png",
+      "37-browser-upload-lifecycle-dark.webp",
+      "37-browser-upload-lifecycle-dark.pdf"
+    ],
+    "38-settings-write-lifecycle": [
+      "38-settings-write-lifecycle-light.svg",
+      "38-settings-write-lifecycle-light.png",
+      "38-settings-write-lifecycle-light.webp",
+      "38-settings-write-lifecycle-light.pdf",
+      "38-settings-write-lifecycle-dark.svg",
+      "38-settings-write-lifecycle-dark.png",
+      "38-settings-write-lifecycle-dark.webp",
+      "38-settings-write-lifecycle-dark.pdf"
+    ]
+  },
+  "errors": []
+}

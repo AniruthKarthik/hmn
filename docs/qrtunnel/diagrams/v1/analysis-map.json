@@ -1,0 +1,31 @@
+{
+  "operator": [
+    "entry",
+    "qrtunnel"
+  ],
+  "dashboard": [
+    "dashboard"
+  ],
+  "session": [
+    "session"
+  ],
+  "relay": [
+    "connectivity"
+  ],
+  "recipient": [
+    "recipient-pages"
+  ],
+  "http": [
+    "http"
+  ],
+  "auth": [
+    "auth"
+  ],
+  "transfer": [
+    "file-engine"
+  ],
+  "files": [],
+  "history": [
+    "history"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "208b0af4-b77d-4ff0-95c7-e9f128cc2f91",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/leomarshall/qrtunnel/docs/architecture/04-file-engine.json",
+  "output": "/home/leomarshall/qrtunnel/docs/architecture/04-file-engine.html",
+  "specification": {
+    "sha256": "f11debd874837603491c694ff35215cb2ffc438df6bd3d3b89accfb28dfd251a",
+    "bytes": 4320
+  },
+  "artifact": {
+    "sha256": "153d4e0bcbfe490021ee17bd25600ed3ddd33f4ceb1a905f9b2127df5c928800",
+    "bytes": 948864
+  }
+}

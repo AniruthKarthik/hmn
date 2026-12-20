@@ -1,0 +1,882 @@
+{
+  "verdict": "attention",
+  "counts": {
+    "findings": 25,
+    "error": 0,
+    "warning": 12,
+    "info": 13,
+    "accepted": 0,
+    "acceptedErrors": 0,
+    "offDiagram": 3
+  },
+  "review": null,
+  "groups": [
+    {
+      "code": "complexity/function",
+      "severity": "warning",
+      "count": 16,
+      "ids": [
+        "COMP-a0e842dcf107",
+        "COMP-c6bf2d144399",
+        "COMP-4a556e93562e",
+        "COMP-d25f4d50b878",
+        "COMP-39625a1a9cfe",
+        "COMP-6868b7d128d1",
+        "COMP-207214d9ef3c",
+        "COMP-0b75cb8864f6",
+        "COMP-63907e2ea6ae",
+        "COMP-134da16094b3",
+        "COMP-760c6774a10b",
+        "COMP-4b891c51727f",
+        "COMP-220326ca0fe1",
+        "COMP-d016dd64ac53",
+        "COMP-090e57c2de84",
+        "COMP-66f802641763"
+      ]
+    },
+    {
+      "code": "coupling/concentration",
+      "severity": "warning",
+      "count": 2,
+      "ids": [
+        "COUP-7dce4ff2102c",
+        "COUP-373756731429"
+      ]
+    },
+    {
+      "code": "architecture/boundary",
+      "severity": "warning",
+      "count": 1,
+      "ids": [
+        "ARCH-88e02ffcdc26"
+      ]
+    },
+    {
+      "code": "coupling/cycle",
+      "severity": "warning",
+      "count": 1,
+      "ids": [
+        "COUP-d25b5c30dd64"
+      ]
+    },
+    {
+      "code": "coupling/import-cycle",
+      "severity": "warning",
+      "count": 1,
+      "ids": [
+        "COUP-6a753f79b4a6"
+      ]
+    },
+    {
+      "code": "coupling/internal-leak",
+      "severity": "info",
+      "count": 4,
+      "ids": [
+        "COUP-8931e28ffea7",
+        "COUP-6447c9c3508d",
+        "COUP-e2b089690c80",
+        "COUP-1b9f48e47b82"
+      ]
+    }
+  ],
+  "priorities": [
+    "COUP-d25b5c30dd64",
+    "ARCH-88e02ffcdc26",
+    "COMP-a0e842dcf107"
+  ],
+  "investigation": {
+    "leads": [
+      {
+        "id": "COUP-d25b5c30dd64",
+        "code": "coupling/cycle",
+        "severity": "warning",
+        "message": "3 modules form a package-level dependency component containing deferred, conditional, or type-only edges: entry → http → entry. This grouping does not establish initialization behavior; it may also contain module-scope subcycles.",
+        "where": "src/qrtunnel/__init__.py:41",
+        "symbol": null,
+        "impact": {
+          "modules": 3,
+          "size": 0,
+          "fanIn": 6,
+          "files": 9
+        }
+      },
+      {
+        "id": "ARCH-88e02ffcdc26",
+        "code": "architecture/boundary",
+        "severity": "warning",
+        "message": "2 imports in 1 file of layer \"session\" depend on layer \"http\", which the configured rule forbids: session must not depend on http.",
+        "where": "src/qrtunnel/sync.py:333",
+        "symbol": null,
+        "impact": {
+          "modules": 2,
+          "size": 0,
+          "fanIn": 4,
+          "files": 2
+        }
+      },
+      {
+        "id": "COMP-a0e842dcf107",
+        "code": "complexity/function",
+        "severity": "warning",
+        "message": "run_tui in src/qrtunnel/tui.py has cyclomatic complexity 88 and nesting depth 8 (245 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+        "where": "src/qrtunnel/tui.py:309",
+        "symbol": "run_tui",
+        "impact": {
+          "modules": 1,
+          "size": 88,
+          "fanIn": 2,
+          "files": 7
+        }
+      }
+    ],
+    "architecture": {
+      "modules": 12,
+      "edges": 24,
+      "hotspots": [
+        {
+          "id": "entry",
+          "path": "entry",
+          "files": 7,
+          "loc": 1499,
+          "fanIn": 2,
+          "fanOut": 5,
+          "instability": 0.714,
+          "entry": [
+            "src/qrtunnel/__init__.py",
+            "src/qrtunnel/app.py",
+            "src/qrtunnel/qr.py"
+          ],
+          "readingWeight": 3874.859
+        },
+        {
+          "id": "http",
+          "path": "http",
+          "files": 1,
+          "loc": 1431,
+          "fanIn": 2,
+          "fanOut": 7,
+          "instability": 0.778,
+          "entry": [
+            "src/qrtunnel/server.py"
+          ],
+          "readingWeight": 3699.081
+        },
+        {
+          "id": "recipient-pages",
+          "path": "recipient-pages",
+          "files": 6,
+          "loc": 1276,
+          "fanIn": 1,
+          "fanOut": 2,
+          "instability": 0.667,
+          "entry": [
+            "src/qrtunnel/ui/__init__.py",
+            "src/qrtunnel/ui/download.py",
+            "src/qrtunnel/ui/login.py"
+          ],
+          "readingWeight": 2552
+        },
+        {
+          "id": "connectivity",
+          "path": "connectivity",
+          "files": 3,
+          "loc": 754,
+          "fanIn": 2,
+          "fanOut": 1,
+          "instability": 0.333,
+          "entry": [
+            "src/qrtunnel/tunnels.py",
+            "src/qrtunnel/hotspot.py",
+            "src/qrtunnel/settings.py"
+          ],
+          "readingWeight": 1949.062
+        },
+        {
+          "id": "file-engine",
+          "path": "file-engine",
+          "files": 4,
+          "loc": 633,
+          "fanIn": 3,
+          "fanOut": 0,
+          "instability": 0,
+          "entry": [
+            "src/qrtunnel/downloads.py",
+            "src/qrtunnel/uploads.py",
+            "src/qrtunnel/streams.py"
+          ],
+          "readingWeight": 1899
+        }
+      ],
+      "hotspotRanking": "Connected modules ordered by loc * (1 + log2(1 + fanIn)), then fanIn, fanOut and id. A bounded reading order, not inferred business importance, defect severity or refactoring advice.",
+      "strongestEdges": [
+        {
+          "from": "entry",
+          "to": "support",
+          "weight": 10,
+          "sample": "src/qrtunnel/__init__.py:3"
+        },
+        {
+          "from": "http",
+          "to": "file-engine",
+          "weight": 6,
+          "sample": "src/qrtunnel/server.py:28"
+        },
+        {
+          "from": "recipient-pages",
+          "to": "dashboard",
+          "weight": 6,
+          "sample": "src/qrtunnel/ui/__init__.py:3"
+        },
+        {
+          "from": "connectivity",
+          "to": "support",
+          "weight": 5,
+          "sample": "src/qrtunnel/hotspot.py:5"
+        },
+        {
+          "from": "entry",
+          "to": "connectivity",
+          "weight": 5,
+          "sample": "src/qrtunnel/__init__.py:5"
+        }
+      ],
+      "structuralSignals": [
+        {
+          "id": "COUP-7dce4ff2102c",
+          "code": "coupling/concentration",
+          "severity": "warning",
+          "message": "support: 8 of the other 11 modules depend on it directly or through other modules (73%). This is a static fact about where the project is concentrated, not proof that the module should be split.",
+          "where": "module support",
+          "impact": {
+            "modules": 1,
+            "size": 0,
+            "fanIn": 7,
+            "files": 3
+          }
+        },
+        {
+          "id": "COUP-8931e28ffea7",
+          "code": "coupling/internal-leak",
+          "severity": "info",
+          "message": "support has no entry file: 7 modules import 3 of its 3 files directly (24 imports).",
+          "where": "src/qrtunnel/__init__.py:3",
+          "impact": {
+            "modules": 1,
+            "size": 0,
+            "fanIn": 7,
+            "files": 3
+          }
+        },
+        {
+          "id": "COUP-373756731429",
+          "code": "coupling/concentration",
+          "severity": "info",
+          "message": "file-engine: 9 of the other 11 modules depend on it directly or through other modules (82%). It depends on no other module, the usual shape of a shared kernel: keep it small and stable.",
+          "where": "module file-engine",
+          "impact": {
+            "modules": 1,
+            "size": 0,
+            "fanIn": 3,
+            "files": 4
+          }
+        },
+        {
+          "id": "COUP-6447c9c3508d",
+          "code": "coupling/internal-leak",
+          "severity": "info",
+          "message": "file-engine has no entry file: 3 modules import 4 of its 4 files directly (8 imports).",
+          "where": "src/qrtunnel/server.py:28",
+          "impact": {
+            "modules": 1,
+            "size": 0,
+            "fanIn": 3,
+            "files": 4
+          }
+        },
+        {
+          "id": "COUP-e2b089690c80",
+          "code": "coupling/internal-leak",
+          "severity": "info",
+          "message": "entry has no entry file: 2 modules import 3 of its 7 files directly (4 imports).",
+          "where": "qrtunnel.py:4",
+          "impact": {
+            "modules": 1,
+            "size": 0,
+            "fanIn": 2,
+            "files": 7
+          }
+        }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "COUP-d25b5c30dd64",
+      "code": "coupling/cycle",
+      "severity": "warning",
+      "componentIds": [
+        "operator",
+        "session",
+        "http"
+      ],
+      "moduleIds": [
+        "entry",
+        "http",
+        "session"
+      ],
+      "impact": {
+        "modules": 3,
+        "size": 0,
+        "fanIn": 6,
+        "files": 9
+      },
+      "relatedIds": [
+        "COUP-6a753f79b4a6"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "ARCH-88e02ffcdc26",
+      "code": "architecture/boundary",
+      "severity": "warning",
+      "componentIds": [
+        "session",
+        "http"
+      ],
+      "moduleIds": [
+        "http",
+        "session"
+      ],
+      "impact": {
+        "modules": 2,
+        "size": 0,
+        "fanIn": 4,
+        "files": 2
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-6a753f79b4a6",
+      "code": "coupling/import-cycle",
+      "severity": "warning",
+      "componentIds": [
+        "session",
+        "http"
+      ],
+      "moduleIds": [
+        "http",
+        "session"
+      ],
+      "impact": {
+        "modules": 2,
+        "size": 0,
+        "fanIn": 4,
+        "files": 2
+      },
+      "relatedIds": [
+        "COUP-d25b5c30dd64"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "COMP-a0e842dcf107",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [
+        "operator"
+      ],
+      "moduleIds": [
+        "entry"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 88,
+        "fanIn": 2,
+        "files": 7
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-c6bf2d144399",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [
+        "http"
+      ],
+      "moduleIds": [
+        "http"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 41,
+        "fanIn": 2,
+        "files": 1
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-4a556e93562e",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [
+        "http"
+      ],
+      "moduleIds": [
+        "http"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 37,
+        "fanIn": 2,
+        "files": 1
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-d25f4d50b878",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [
+        "operator"
+      ],
+      "moduleIds": [
+        "entry"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 32,
+        "fanIn": 2,
+        "files": 7
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-39625a1a9cfe",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [
+        "operator"
+      ],
+      "moduleIds": [
+        "entry"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 31,
+        "fanIn": 2,
+        "files": 7
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-6868b7d128d1",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [
+        "operator"
+      ],
+      "moduleIds": [
+        "entry"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 29,
+        "fanIn": 2,
+        "files": 7
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-207214d9ef3c",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [
+        "operator"
+      ],
+      "moduleIds": [
+        "entry"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 28,
+        "fanIn": 2,
+        "files": 7
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-0b75cb8864f6",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "support"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 12,
+        "fanIn": 7,
+        "files": 3
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-7dce4ff2102c",
+      "code": "coupling/concentration",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "support"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 7,
+        "files": 3
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-63907e2ea6ae",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [
+        "relay"
+      ],
+      "moduleIds": [
+        "connectivity"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 21,
+        "fanIn": 2,
+        "files": 3
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-134da16094b3",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [
+        "http"
+      ],
+      "moduleIds": [
+        "http"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 21,
+        "fanIn": 2,
+        "files": 1
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-760c6774a10b",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [
+        "http"
+      ],
+      "moduleIds": [
+        "http"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 21,
+        "fanIn": 2,
+        "files": 1
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-4b891c51727f",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [
+        "session"
+      ],
+      "moduleIds": [
+        "session"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 18,
+        "fanIn": 2,
+        "files": 1
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-220326ca0fe1",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [
+        "transfer"
+      ],
+      "moduleIds": [
+        "file-engine"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 16,
+        "fanIn": 3,
+        "files": 4
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-d016dd64ac53",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [
+        "transfer"
+      ],
+      "moduleIds": [
+        "file-engine"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 16,
+        "fanIn": 3,
+        "files": 4
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-090e57c2de84",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [
+        "transfer"
+      ],
+      "moduleIds": [
+        "file-engine"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 12,
+        "fanIn": 3,
+        "files": 4
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-66f802641763",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [
+        "operator"
+      ],
+      "moduleIds": [
+        "entry"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 6,
+        "fanIn": 2,
+        "files": 7
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-8931e28ffea7",
+      "code": "coupling/internal-leak",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "support"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 7,
+        "files": 3
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-373756731429",
+      "code": "coupling/concentration",
+      "severity": "info",
+      "componentIds": [
+        "transfer"
+      ],
+      "moduleIds": [
+        "file-engine"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 3,
+        "files": 4
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-6447c9c3508d",
+      "code": "coupling/internal-leak",
+      "severity": "info",
+      "componentIds": [
+        "transfer"
+      ],
+      "moduleIds": [
+        "file-engine"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 3,
+        "files": 4
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-e2b089690c80",
+      "code": "coupling/internal-leak",
+      "severity": "info",
+      "componentIds": [
+        "operator"
+      ],
+      "moduleIds": [
+        "entry"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 2,
+        "files": 7
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-1b9f48e47b82",
+      "code": "coupling/internal-leak",
+      "severity": "info",
+      "componentIds": [
+        "dashboard"
+      ],
+      "moduleIds": [
+        "dashboard"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 1,
+        "files": 3
+      },
+      "relatedIds": [],
+      "status": "open"
+    }
+  ],
+  "coverage": {
+    "language": "py",
+    "adapter": "pyright-parser@1.1.414/python-3.8",
+    "files": {
+      "analyzed": 33,
+      "excludedByRole": 25,
+      "excludedRoles": [
+        "generated",
+        "test"
+      ],
+      "excludePatterns": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/build/**",
+        "**/target/**/*.java",
+        "**/coverage/**",
+        "**/*.d.ts",
+        "**/venv/**",
+        "**/venv-*/**",
+        "**/.venv/**",
+        "**/site-packages/**",
+        "**/__pycache__/**",
+        "**/.pytest_cache/**",
+        "**/.git/**",
+        "**/_archive/**"
+      ],
+      "parseErrors": []
+    },
+    "otherLanguages": [
+      {
+        "adapter": "ts",
+        "files": 2
+      }
+    ],
+    "unresolved": {
+      "external": 312,
+      "outside": 0,
+      "unknown": 69,
+      "opaque": 0
+    },
+    "rules": {
+      "run": [
+        "coupling/import-cycle",
+        "coupling/cycle",
+        "coupling/hub",
+        "coupling/concentration",
+        "coupling/internal-leak",
+        "architecture/boundary",
+        "complexity/function"
+      ],
+      "suppressed": []
+    },
+    "unmappedModules": [
+      "benchmarks",
+      "support"
+    ],
+    "boundaries": {
+      "layers": [
+        {
+          "name": "entry",
+          "files": 3
+        },
+        {
+          "name": "http",
+          "files": 1
+        },
+        {
+          "name": "session",
+          "files": 1
+        },
+        {
+          "name": "presentation",
+          "files": 10
+        },
+        {
+          "name": "io",
+          "files": 5
+        },
+        {
+          "name": "connectivity",
+          "files": 3
+        }
+      ],
+      "rules": 4
+    },
+    "duplicates": null
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Host control and session coordination",
+    "output": "docs/architecture/02-host-control.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/AniruthKarthik/qrtunnel",
+      "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349"
+    },
+    "subtitle": "The loopback dashboard owns configuration and observes session events."
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "cli",
+      "type": "external",
+      "label": "CLI and TUI",
+      "sublabel": "Launch or pick local paths",
+      "sources": [
+        {
+          "path": "src/qrtunnel/app.py",
+          "line": 436,
+          "end_line": 586
+        },
+        {
+          "path": "src/qrtunnel/tui.py",
+          "line": 375,
+          "end_line": 486
+        }
+      ]
+    },
+    {
+      "id": "browser",
+      "type": "frontend",
+      "label": "Host browser",
+      "sublabel": "Share, settings and events",
+      "sources": [
+        {
+          "path": "src/qrtunnel/ui/assets/dashboard.js",
+          "line": 251,
+          "end_line": 281
+        },
+        {
+          "path": "src/qrtunnel/ui/assets/dashboard.js",
+          "line": 439,
+          "end_line": 459
+        },
+        {
+          "path": "src/qrtunnel/ui/assets/dashboard.js",
+          "line": 516,
+          "end_line": 537
+        }
+      ]
+    },
+    {
+      "id": "admin",
+      "type": "security",
+      "label": "Admin HTTP routes",
+      "sublabel": "Exact Host and Origin checks",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 445,
+          "end_line": 464
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 517,
+          "end_line": 541
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 575,
+          "end_line": 601
+        }
+      ]
+    },
+    {
+      "id": "config",
+      "type": "backend",
+      "label": "Connection changes",
+      "sublabel": "Stage, rebind, then commit",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 879,
+          "end_line": 978
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 1130,
+          "end_line": 1181
+        }
+      ]
+    },
+    {
+      "id": "session",
+      "type": "backend",
+      "label": "SenderSync",
+      "sublabel": "Revision and activity ownership",
+      "sources": [
+        {
+          "path": "src/qrtunnel/sync.py",
+          "line": 169,
+          "end_line": 229
+        },
+        {
+          "path": "src/qrtunnel/sync.py",
+          "line": 370,
+          "end_line": 457
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "type": "messagebus",
+      "label": "EventQueue",
+      "sublabel": "Snapshots and bounded SSE",
+      "sources": [
+        {
+          "path": "src/qrtunnel/sync.py",
+          "line": 129,
+          "end_line": 152
+        },
+        {
+          "path": "src/qrtunnel/sync.py",
+          "line": 554,
+          "end_line": 582
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 1033,
+          "end_line": 1074
+        }
+      ]
+    },
+    {
+      "id": "watchdog",
+      "type": "backend",
+      "label": "Heartbeat watchdog",
+      "sublabel": "Close after idle expiry",
+      "sources": [
+        {
+          "path": "src/qrtunnel/sync.py",
+          "line": 499,
+          "end_line": 521
+        },
+        {
+          "path": "src/qrtunnel/sync.py",
+          "line": 584,
+          "end_line": 603
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "cli-session",
+      "from": "cli",
+      "to": "session",
+      "label": "Initialize session"
+    },
+    {
+      "id": "browser-admin",
+      "from": "browser",
+      "to": "admin",
+      "label": "Same-origin API",
+      "variant": "security"
+    },
+    {
+      "id": "admin-config",
+      "from": "admin",
+      "to": "config",
+      "label": "Share or rebind"
+    },
+    {
+      "id": "config-session",
+      "from": "config",
+      "to": "session",
+      "label": "Commit transfer"
+    },
+    {
+      "id": "session-events",
+      "from": "session",
+      "to": "events",
+      "label": "Publish state"
+    },
+    {
+      "id": "events-browser",
+      "from": "events",
+      "to": "browser",
+      "label": "SSE updates"
+    },
+    {
+      "id": "session-watchdog",
+      "from": "session",
+      "to": "watchdog",
+      "label": "Start monitor"
+    },
+    {
+      "id": "watchdog-session",
+      "from": "watchdog",
+      "to": "session",
+      "label": "Request close"
+    }
+  ]
+}

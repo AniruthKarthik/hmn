@@ -1,0 +1,140 @@
+[
+  {
+    "element": "transfers",
+    "claim": "One physical application table; no relational cardinality",
+    "sources": [
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 13,
+        "end_line": 22
+      },
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 38,
+        "end_line": 59
+      },
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 77,
+        "end_line": 102
+      }
+    ]
+  },
+  {
+    "element": "id",
+    "claim": "INTEGER \u2014 Autoincrement primary key",
+    "sources": [
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 43,
+        "end_line": 49
+      },
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 95,
+        "end_line": 102
+      }
+    ]
+  },
+  {
+    "element": "timestamp",
+    "claim": "TEXT NOT NULL \u2014 UTC ISO format for new writes",
+    "sources": [
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 43,
+        "end_line": 49
+      },
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 95,
+        "end_line": 102
+      }
+    ]
+  },
+  {
+    "element": "direction",
+    "claim": "TEXT NOT NULL \u2014 Application writes send or receive",
+    "sources": [
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 43,
+        "end_line": 49
+      },
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 95,
+        "end_line": 102
+      }
+    ]
+  },
+  {
+    "element": "filename",
+    "claim": "TEXT NOT NULL \u2014 Name recorded by transfer handler",
+    "sources": [
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 43,
+        "end_line": 49
+      },
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 95,
+        "end_line": 102
+      }
+    ]
+  },
+  {
+    "element": "size",
+    "claim": "INTEGER NOT NULL \u2014 Recorded byte count",
+    "sources": [
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 43,
+        "end_line": 49
+      },
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 95,
+        "end_line": 102
+      }
+    ]
+  },
+  {
+    "element": "client_ip",
+    "claim": "TEXT NOT NULL \u2014 Socket peer address",
+    "sources": [
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 43,
+        "end_line": 49
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 393,
+        "end_line": 395
+      },
+      {
+        "path": "src/qrtunnel/server.py",
+        "line": 777,
+        "end_line": 781
+      }
+    ]
+  },
+  {
+    "element": "sha256",
+    "claim": "TEXT \u2014 Nullable digest",
+    "sources": [
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 43,
+        "end_line": 49
+      },
+      {
+        "path": "src/qrtunnel/history.py",
+        "line": 95,
+        "end_line": 102
+      }
+    ]
+  }
+]

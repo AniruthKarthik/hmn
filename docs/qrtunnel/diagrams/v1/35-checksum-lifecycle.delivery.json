@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "5ac606a8-c563-4e9d-8c96-89e071e9e184",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "/home/leomarshall/qrtunnel/docs/architecture/35-checksum-lifecycle.json",
+  "output": "/home/leomarshall/qrtunnel/docs/architecture/35-checksum-lifecycle.html",
+  "specification": {
+    "sha256": "80f122a7d62b849172356e4967af28b2f2f2f14ed6d543c9033e534f5599d3a4",
+    "bytes": 2918
+  },
+  "artifact": {
+    "sha256": "58aade525a14155e5c99d542d8259d2ced46394831e71fb84347f321ceeaeb02",
+    "bytes": 933844
+  }
+}

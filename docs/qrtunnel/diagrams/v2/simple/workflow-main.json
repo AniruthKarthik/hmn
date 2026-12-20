@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Whiteboard — Streaming ZIP workflow",
+    "output": "diagrams/qrtunnel/simple/workflow-main.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/AniruthKarthik/qrtunnel",
+      "revision": "b4ccc63512cb6835192e2db95d491b65814571a8"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "list",
+      "label": "Enumerate files",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/qrtunnel/zip_stream.py",
+          "line": 57,
+          "end_line": 128
+        }
+      ]
+    },
+    {
+      "id": "manifest",
+      "label": "Size ZIP manifest",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/qrtunnel/zip_stream.py",
+          "line": 132,
+          "end_line": 154
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 1233,
+          "end_line": 1247
+        }
+      ]
+    },
+    {
+      "id": "stream",
+      "label": "Stream ZIP",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/qrtunnel/zip_stream.py",
+          "line": 211,
+          "end_line": 265
+        },
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 1248,
+          "end_line": 1258
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "label": "Report completion",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/qrtunnel/server.py",
+          "line": 1255,
+          "end_line": 1278
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e-1",
+      "from": "list",
+      "to": "manifest",
+      "label": "entries"
+    },
+    {
+      "id": "e-2",
+      "from": "manifest",
+      "to": "stream",
+      "label": "length"
+    },
+    {
+      "id": "e-3",
+      "from": "stream",
+      "to": "done",
+      "label": "flush"
+    }
+  ]
+}

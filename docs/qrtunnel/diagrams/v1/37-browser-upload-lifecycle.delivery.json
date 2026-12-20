@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "7998d071-833d-422b-9426-6921c01b286b",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "/home/leomarshall/qrtunnel/docs/architecture/37-browser-upload-lifecycle.json",
+  "output": "/home/leomarshall/qrtunnel/docs/architecture/37-browser-upload-lifecycle.html",
+  "specification": {
+    "sha256": "fc6dbf467a83542a55522a520d2ae6d4f88a49e82a2c725114872f657ee9e119",
+    "bytes": 2211
+  },
+  "artifact": {
+    "sha256": "a88e1b2b675e1ac8db92efb095a3f651d6066354ce26555aeb612fc0a85a030d",
+    "bytes": 929431
+  }
+}

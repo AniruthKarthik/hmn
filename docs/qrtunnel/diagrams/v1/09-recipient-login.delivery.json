@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "188088b4-e4a9-4d8d-8689-687d0a1f3c26",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/home/leomarshall/qrtunnel/docs/architecture/09-recipient-login.json",
+  "output": "/home/leomarshall/qrtunnel/docs/architecture/09-recipient-login.html",
+  "specification": {
+    "sha256": "bb1fddbe817c83a3717c7b8fa576537a149cc61736a5d45ceae5340f2a22483e",
+    "bytes": 2576
+  },
+  "artifact": {
+    "sha256": "a6e00d2df59936e1c17cc5c243c2133a7f75f4d0d69d21cbca561c801f2002df",
+    "bytes": 927829
+  }
+}

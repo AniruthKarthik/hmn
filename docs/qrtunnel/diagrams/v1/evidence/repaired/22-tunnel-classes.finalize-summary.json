@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "class",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/leomarshall/qrtunnel/docs/architecture/22-tunnel-classes.json",
+    "sha256": "c172e16ae14fbec11aa1ced15fdfb01ca4898f4cf3135146c61d9faf2b370f88",
+    "bytes": 4618
+  },
+  "artifact": {
+    "path": "/home/leomarshall/qrtunnel/docs/architecture/22-tunnel-classes.html",
+    "sha256": "be4e5d5acc212968b5dadbc514acb0d73feca4b7aed17d0a6c67c7145153ef8a",
+    "bytes": 945770
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/repaired/22-tunnel-classes.finalize.json",
+    "summaryReceipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/repaired/22-tunnel-classes.finalize-summary.json",
+    "browserCheckReceipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/repaired/22-tunnel-classes.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349",
+    "count": 7
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-16T15:42:32.737Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 5000,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

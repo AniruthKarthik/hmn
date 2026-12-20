@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "lifecycle",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/leomarshall/qrtunnel/docs/architecture/38-settings-write-lifecycle.json",
+    "sha256": "3e5b14110c93208f0ba0db3ee0ef265b1133238cd8d231d8a89ec5583c895e03",
+    "bytes": 2102
+  },
+  "artifact": {
+    "path": "/home/leomarshall/qrtunnel/docs/architecture/38-settings-write-lifecycle.html",
+    "sha256": "ad24b04942489c4c2967bc4c191fc736bc338d6c1f25b3af4ceb92f3114b1380",
+    "bytes": 928612
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/repaired/38-settings-write-lifecycle.finalize.json",
+    "summaryReceipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/repaired/38-settings-write-lifecycle.finalize-summary.json",
+    "browserCheckReceipt": "/home/leomarshall/qrtunnel/docs/architecture/evidence/repaired/38-settings-write-lifecycle.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349",
+    "count": 4
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-16T15:42:32.737Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3770,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

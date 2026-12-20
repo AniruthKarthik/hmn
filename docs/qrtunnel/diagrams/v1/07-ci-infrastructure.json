@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "CI runners and package verification",
+    "output": "docs/architecture/07-ci-infrastructure.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/AniruthKarthik/qrtunnel",
+      "revision": "072420c4c399c3ad0e26188a3e33d72baf30e349"
+    },
+    "subtitle": "Tracked GitHub Actions workflow runs checks on master pushes and pull requests."
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "event",
+      "type": "external",
+      "label": "GitHub event",
+      "sublabel": "Push or PR to master",
+      "sources": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 1,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "lint",
+      "type": "backend",
+      "label": "Ubuntu lint",
+      "sublabel": "Ruff checks, Python 3.11",
+      "sources": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 13,
+          "end_line": 23
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "type": "backend",
+      "label": "OS / Python runners",
+      "sublabel": "Linux, Windows and macOS",
+      "sources": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 25,
+          "end_line": 45
+        }
+      ]
+    },
+    {
+      "id": "dist",
+      "type": "backend",
+      "label": "Distribution runner",
+      "sublabel": "Ubuntu 22.04, Python 3.8 / 3.14",
+      "sources": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 47,
+          "end_line": 60
+        }
+      ]
+    },
+    {
+      "id": "envs",
+      "type": "backend",
+      "label": "Isolated installs",
+      "sublabel": "Wheel and sdist smoke",
+      "sources": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 61,
+          "end_line": 78
+        }
+      ]
+    },
+    {
+      "id": "browser",
+      "type": "backend",
+      "label": "Chromium runner",
+      "sublabel": "Installed package smoke",
+      "sources": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 80,
+          "end_line": 94
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "event-lint",
+      "from": "event",
+      "to": "lint",
+      "label": "Run lint job"
+    },
+    {
+      "id": "event-test",
+      "from": "event",
+      "to": "test",
+      "label": "Run test matrix"
+    },
+    {
+      "id": "event-dist",
+      "from": "event",
+      "to": "dist",
+      "label": "Run package job"
+    },
+    {
+      "id": "dist-envs",
+      "from": "dist",
+      "to": "envs",
+      "label": "Install packages"
+    },
+    {
+      "id": "event-browser",
+      "from": "event",
+      "to": "browser",
+      "label": "Run browser job"
+    }
+  ]
+}
